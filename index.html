@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫剧出图提示词工作站 · Seedream 5.5</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#16181d;--sub:#6b7280;--line:#e6e8ee;--brand:#3b6cff;--soft:#eaf0ff;--ok:#12a06b;--warn:#d98200;--bad:#d94a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+h1{font-size:20px;margin:0}
+header .tag{font-size:12px;color:var(--brand);background:var(--soft);border-radius:999px;padding:2px 10px}
+.hint{color:var(--sub);font-size:12.5px;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.card+.card{margin-top:12px}
+.card h2{font-size:13px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 i{width:4px;height:14px;border-radius:2px;background:var(--brand);display:inline-block}
+label.f{display:block;font-size:12.5px;color:var(--sub);margin:12px 0 5px}
+label.f.first{margin-top:0}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:#fbfcfd;border-radius:10px;padding:9px 11px;font:inherit;color:var(--ink);outline:none}
+textarea{resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{border-color:#b9cbff;background:#fff;box-shadow:0 0 0 3px rgba(59,108,255,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;color:#3a3f4b;cursor:pointer;user-select:none}
+.chip:hover{border-color:#c9d6ff}
+.chip.on{background:var(--soft);border-color:#b6c7ff;color:#2447c9;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f7f9ff;border-color:#c9d6ff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.panel{display:none}
+.panel.show{display:block}
+.note{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+#promptOut{min-height:420px;font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC",monospace;background:#fbfcfe;white-space:pre-wrap;word-break:break-word}
+.scorebox{display:flex;align-items:center;gap:14px}
+.ring{width:74px;height:74px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:#e9edf8;position:relative}
+.ring::after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
+.ring b{position:relative;z-index:1;font-size:19px}
+.bars{flex:1;display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:80px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--sub)}
+.track{height:6px;border-radius:6px;background:#eef1f7;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:var(--brand);transition:width .3s}
+.fill.low{background:var(--warn)}.fill.ok{background:var(--ok)}
+ul.tips{margin:0;padding-left:18px;font-size:12.8px;color:#414655}
+ul.tips li{margin:5px 0}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:11.5px;border-radius:6px;padding:2px 7px;background:#f1f3f9;color:#5a6172}
+.badge.g{background:#e9f8f1;color:#0d8a5a}.badge.y{background:#fff4e4;color:#a96700}.badge.r{background:#fdecec;color:#c43c3c}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tbl th{background:#f7f9fc;color:#4a5265;font-weight:600;position:sticky;top:0}
+.tbl td.p{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#4a5265;max-width:400px}
+.tblwrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#414655;margin-bottom:10px}
+.stat b{color:var(--ink)}
+.file{width:100%;border:1px dashed #c9d2e6;border-radius:10px;padding:6px;font-size:12.5px;color:#4a5a80;background:#fbfcff}
+footer{color:var(--sub);font-size:12px;margin-top:20px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#16181d;color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>漫剧出图提示词工作站</h1><span class="tag">Seedream 5.5 · 资产 + 分镜 + 批量</span></header>
+<p class="hint">先建资产（定妆转面 / 表情集 / 场景方位 / 变装 / 动作 / 道具），再按分镜出单帧；人设、场景、画风三段锚点逐字复用，保证跨镜不漂移。批量模式可下载 CSV 模板，回填后一次导出整集提示词。全部本地运行。</p>
+
+<div class="cols">
+<div>
+<section class="card">
+<h2><i></i>一、产出类型</h2>
+<label class="f first">资产 · 一次性投入</label>
+<div class="chips" data-group="type" data-cat="asset">
+<span class="chip">角色定妆转面</span><span class="chip">表情集</span><span class="chip">场景方位组</span><span class="chip">场景时间变体</span><span class="chip">道具四视图</span><span class="chip">变装状态卡</span><span class="chip">动作姿态库</span><span class="chip">故事板</span>
+</div>
+<label class="f">镜头 · 每集消耗</label>
+<div class="chips" data-group="type" data-cat="shot">
+<span class="chip on">分镜单帧</span><span class="chip">首尾帧对</span><span class="chip">封面海报</span>
+</div>
+<label class="f">批量</label>
+<div class="chips" data-group="type" data-cat="batch">
+<span class="chip">分镜批量</span>
+</div>
+</section>
+
+<section class="card">
+<h2><i></i>二、设定与画风</h2>
+<label class="f first" id="subjectLabel">本镜画面（必填）：谁 + 在做什么 + 朝向</label>
+<textarea id="subject" style="min-height:72px" placeholder="例：林晚站在门内，指尖抵住门缝，侧脸看向画面右侧，肩线略微后撤"></textarea>
+<div class="row2">
+<div><label class="f">画面比例</label>
+<select id="ratio">
+<option value="1:1">1:1 方图</option>
+<option value="4:5">4:5 竖版</option>
+<option value="3:4">3:4 竖版</option>
+<option value="2:3">2:3 海报</option>
+<option value="9:16" selected>9:16 全屏竖（漫剧默认）</option>
+<option value="16:9">16:9 横屏</option>
+<option value="21:9">21:9 宽银幕</option>
+</select></div>
+<div><label class="f">详略程度</label>
+<select id="detail">
+<option value="brief">精简</option>
+<option value="normal" selected>标准</option>
+<option value="rich">详细</option>
+</select></div>
+</div>
+<label class="f">画风</label>
+<div class="chips" data-group="style">
+<span class="chip on">国漫赛璐璐</span><span class="chip">国漫厚涂</span><span class="chip">2.5D 渲染</span><span class="chip">写实摄影</span><span class="chip">电影感</span><span class="chip">3D 渲染</span><span class="chip">水彩插画</span><span class="chip">赛博朋克</span>
+</div>
+<div class="row2">
+<div><label class="f">光线</label>
+<select id="light">
+<option>自然窗光</option><option>黄金时刻</option><option selected>柔和漫射</option><option>硬光高反差</option><option>月光冷调</option><option>霓虹夜景</option><option>烛光暖调</option><option>阴雨灰调</option>
+</select></div>
+<div><label class="f">色彩影调</label>
+<select id="color">
+<option>低饱和高级灰</option><option selected>暖调胶片</option><option>冷调青蓝</option><option>高饱和撞色</option><option>黑白单色</option><option>水墨淡彩</option>
+</select></div>
+</div>
+<label class="f">材质质感（可多选）</label>
+<div class="chips" data-group="material" data-multi="1">
+<span class="chip">皮肤真实毛孔</span><span class="chip">布料褶皱</span><span class="chip">金属高光</span><span class="chip">玻璃折射</span><span class="chip">木纹旧化</span><span class="chip">空气水汽</span><span class="chip">轻微胶片颗粒</span>
+</div>
+</section>
+
+<section class="card" id="typeCard">
+<h2><i></i>三、类型参数</h2>
+
+<div class="panel" id="pSheet">
+<div class="row3">
+<div id="gridWrap"><label class="f first">排布</label>
+<select id="sheetGrid">
+<option value="1x4">1×4 横排</option>
+<option value="2x2">2×2 田字</option>
+<option value="3x3">3×3 九宫</option>
+<option value="4x3">4×3 十二格</option>
+<option value="2x3">2×3 六格</option>
+</select></div>
+<div><label class="f first">底色</label>
+<select id="sheetBg">
+<option value="纯白" selected>纯白</option><option value="浅灰">浅灰</option><option value="中灰">中灰</option><option value="深色">深色</option><option value="同场景">沿用场景底</option>
+</select></div>
+<div><label class="f first">标签</label>
+<select id="sheetLabel">
+<option value="none" selected>不加标签</option>
+<option value="cn">底部小号中文</option>
+<option value="en">底部小号英文</option>
+</select></div>
+</div>
+</div>
+
+<div class="panel" id="pList">
+<label class="f first" id="listLabel">清单</label>
+<textarea id="listInput" style="min-height:104px"></textarea>
+<p class="note" id="listNote"></p>
+</div>
+
+<div class="panel" id="pShot">
+<div class="row3">
+<div><label class="f first">景别</label>
+<select id="sSize"><option>远景</option><option>全景</option><option selected>中景</option><option>近景</option><option>特写</option><option>大特写</option><option>主观视角</option></select></div>
+<div><label class="f first">机位</label>
+<select id="sAngle"><option selected>平视</option><option>俯拍</option><option>仰拍</option><option>过肩</option><option>正反打</option><option>航拍</option></select></div>
+<div><label class="f first">轴线侧</label>
+<select id="sAxis"><option selected>A 侧（人物居画面左）</option><option>B 侧（人物居画面右）</option></select></div>
+</div>
+<div class="row3">
+<div><label class="f">角色 ID</label><input type="text" id="sChar" placeholder="LIN"></div>
+<div><label class="f">表情号</label><input type="text" id="sExpr" placeholder="E03"></div>
+<div><label class="f">时长（秒）</label><input type="text" id="sDur" placeholder="3"></div>
+</div>
+<label class="f">动作（一句动词短语）</label>
+<input type="text" id="sAction" placeholder="指尖抵住门缝推开">
+<label class="f">台词 / 音效</label>
+<input type="text" id="sLine" placeholder="“别进来”">
+<div class="row2">
+<div><label class="f">运镜</label>
+<select id="sMove"><option selected>固定</option><option>缓推</option><option>缓拉</option><option>横移</option><option>跟拍</option><option>手持轻晃</option></select></div>
+<div><label class="f">竖屏安全区</label>
+<select id="sSafe"><option value="1" selected>预留字幕/UI 区</option><option value="0">满构图</option></select></div>
+</div>
+<div class="row2">
+<div><label class="f">光线时刻</label>
+<select id="sTime"><option>日-晨</option><option selected>日-午</option><option>日-黄昏</option><option>夜-灯下</option><option>夜-月光</option><option>雨-阴</option></select></div>
+<div><label class="f">情绪强度</label>
+<select id="sEmo"><option>克制</option><option selected>正常</option><option>爆发</option></select></div>
+</div>
+</div>
+
+<div class="panel" id="pPair">
+<label class="f first">尾帧变化（同机位同构图，只变状态）</label>
+<select id="pairChange"><option selected>动作完成态</option><option>表情转换</option><option>光源变化（灯灭 / 门开）</option><option>主体进出画</option></select>
+<label class="f">尾帧补充描述</label>
+<input type="text" id="pairNote" placeholder="门被完全推开，她的肩膀转向镜头，视线落下">
+<p class="note">首帧必须留运动空间：重心偏移、衣摆单侧飘动、四肢不交叉闭合、视线有落点；尾帧与首帧几何偏差控制在 5% 以内。</p>
+</div>
+
+<div class="panel" id="pCover">
+<div class="row2">
+<div><label class="f first">版式</label>
+<select id="cLayout"><option selected>竖版杂志（大标题压顶）</option><option>大字压底 + 主体居中</option><option>上下分割（上文案下人物）</option><option>对角构图</option></select></div>
+<div><label class="f first">标题层级</label>
+<select id="cLevel"><option selected>主标题 + 副标题</option><option>仅主标题</option><option>主标题 + 一句钩子</option></select></div>
+</div>
+<label class="f">主标题</label><input type="text" id="cTitle" placeholder="归墟纪">
+<label class="f">副标题 / 钩子</label><input type="text" id="cSub" placeholder="她回了头，命就改了">
+<p class="note">封面文字一律中文引号包裹；标题占画面高度 18–22%，底部 12% 留平台标识区。</p>
+</div>
+
+<div class="panel" id="pBoard">
+<label class="f first">每格一句话（一行一格，行数=格数）</label>
+<textarea id="boardInput" style="min-height:120px" placeholder="林晚推门，逆光剪影
+沈砚在案前抬头
+两人隔桌对视，中景
+林晚的手停在信纸边缘"></textarea>
+</div>
+</section>
+
+<section class="card">
+<h2><i></i>四、锚点库（跨镜一致性的根）</h2>
+<label class="f first">画风锚（逐字固定，一行写完）</label>
+<textarea id="aStyle" style="min-height:56px" placeholder="国漫赛璐璐上色，线稿干净，8 头身，暖调胶片影调，柔光，皮肤有真实质感"></textarea>
+<label class="f">角色锚（一行一个：ID：描述）</label>
+<textarea id="aChar" style="min-height:76px" placeholder="LIN：林晚，25 岁，黑长直发低马尾，深青交领长衫，左手腕红绳，眉骨略高，神情偏冷
+SY：沈砚，28 岁，短碎发，墨灰长袍，右手戴玉扳指"></textarea>
+<label class="f">场景锚</label>
+<textarea id="aScene" style="min-height:56px" placeholder="书房：老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸，墙面有梧桐影"></textarea>
+<div class="actions">
+<button class="btn sm" id="saveAnchor">保存锚点（本机）</button>
+<button class="btn sm ghost" id="clearAnchor">清空锚点</button>
+<label style="font-size:12.5px;color:var(--sub);display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="useAnchor" checked style="width:auto">分镜类自动注入锚点</label>
+</div>
+</section>
+
+<section class="card" id="batchCard">
+<h2><i></i>五、分镜表（仅「分镜批量」使用）</h2>
+<div class="actions" style="margin-top:0">
+<button class="btn sm" id="dlTemplate">下载 CSV 模板（含 2 行示例）</button>
+<input type="file" accept=".csv,text/csv" id="csvFile" class="file">
+</div>
+<label class="f">或直接粘贴（逗号分隔，首行表头）</label>
+<textarea id="csvPaste" style="min-height:90px" placeholder="镜号,场次,景别,机位,轴线侧,角色ID,表情号,动作,台词,时长s,运镜,光线,比例"></textarea>
+<div class="actions">
+<button class="btn primary" id="parseCsv">解析并生成整集提示词</button>
+<button class="btn" id="demoCsv">填入示例表</button>
+<button class="btn ghost" id="clearCsv">清空</button>
+</div>
+<p class="note">列：镜号 · 场次 · 景别 · 机位 · 轴线侧 · 角色ID · 表情号 · 动作 · 台词 · 时长s · 运镜 · 光线 · 比例。留空列自动套用左侧参数。</p>
+</section>
+
+<section class="card">
+<div class="actions" style="margin:0">
+<button class="btn primary" id="genBtn">生成提示词</button>
+<button class="btn" id="demoBtn">填入示例</button>
+<button class="btn ghost" id="resetBtn">清空本页</button>
+</div>
+</section>
+</div>
+
+<div>
+<section class="card">
+<div class="split"><h2 style="margin:0;font-size:13px"><span style="display:inline-block;width:4px;height:14px;background:#3b6cff;border-radius:2px"></span><span id="outTitle">提示词</span></h2>
+<div class="actions" style="margin:0">
+<button class="btn sm" id="copyBtn">复制</button>
+<button class="btn sm" id="dlBtn">下载 .txt</button>
+</div></div>
+<textarea id="promptOut" readonly placeholder="点击「生成提示词」…"></textarea>
+<div class="note" id="statLine" style="margin-top:8px">—</div>
+</section>
+
+<section class="card" id="scoreCard">
+<div class="split"><h2 style="margin:0;font-size:13px"><span style="display:inline-block;width:4px;height:14px;background:#3b6cff;border-radius:2px"></span>质量评分</h2><span class="badge" id="verdict">未生成</span></div>
+<div class="scorebox">
+<div class="ring" id="ring" style="background:#e9edf8"><b id="scoreNum">—</b></div>
+<div class="bars" id="bars"></div>
+</div>
+<div style="margin-top:12px">
+<label class="f" style="margin:0 0 6px">迭代建议</label>
+<ul class="tips" id="tips"><li class="note">生成后给出针对性改写建议。</li></ul>
+</div>
+</section>
+
+<section class="card" id="batchCardOut" style="display:none">
+<div class="split"><h2 style="margin:0;font-size:13px"><span style="display:inline-block;width:4px;height:14px;background:#3b6cff;border-radius:2px"></span>批量结果</h2>
+<div class="actions" style="margin:0">
+<button class="btn sm" id="dlPrompts">导出提示词 CSV</button>
+<button class="btn sm" id="copyAll">复制全部</button>
+</div></div>
+<div class="stat" id="batchStat"></div>
+<div class="tblwrap"><table class="tbl" id="batchTable"><thead><tr><th style="width:64px">镜号</th><th style="width:44px">场次</th><th style="width:120px">检查</th><th>提示词</th></tr></thead><tbody></tbody></table></div>
+<ul class="tips" id="batchTips" style="margin-top:10px"></ul>
+</section>
+</div>
+</div>
+<footer>漫剧出图提示词工作站 · 资产 / 分镜 / 批量 · 全部逻辑在浏览器本地完成</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ 通用 ============ */
+function val(id){ var e=document.getElementById(id); return e ? (e.value||"").trim() : ""; }
+function picked(group){
+  var box=document.querySelector('.chips[data-group="'+group+'"]');
+  if(!box) return [];
+  return Array.from(box.querySelectorAll(".chip.on")).map(function(c){ return c.textContent.trim(); });
+}
+function curType(){
+  var c=document.querySelector('.chips[data-group="type"] .chip.on');
+  return c ? c.textContent.trim() : "分镜单帧";
+}
+function toast(msg){
+  var el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt=setTimeout(function(){ el.classList.remove("show"); },1800);
+}
+function lines2arr(t){ return t.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean); }
+
+/* ============ 画风/锚点 ============ */
+function anchorStyle(){ return val("aStyle"); }
+function anchorChar(){ return val("aChar"); }
+function anchorScene(){ return val("aScene"); }
+function charLine(id){
+  if(!id) return "";
+  var arr=lines2arr(anchorChar());
+  for(var i=0;i<arr.length;i++){
+    var m=arr[i].match(/^([^：:]+)[：:]\s*(.*)$/);
+    if(m && m[1].trim().toUpperCase()===id.trim().toUpperCase()) return m[2].trim();
+  }
+  return "";
+}
+function useAnchors(){
+  var cb=document.getElementById("useAnchor");
+  return cb ? cb.checked : true;
+}
+function anchorBlock(){
+  var out=[];
+  if(!useAnchors()) return out;
+  if(anchorStyle()) out.push("【画风锚】"+anchorStyle());
+  if(anchorScene()) out.push("【场景锚】"+anchorScene());
+  return out;
+}
+
+/* ============ 网格坐标 ============ */
+function gridCells(cols, rows){
+  var padX=28, padY=54;
+  var cw=(1000-2*padX)/cols, ch=(1000-2*padY)/rows, arr=[];
+  for(var r=0;r<rows;r++){
+    for(var c=0;c<cols;c++){
+      arr.push({x:Math.round(padX+cw*(c+0.5)), y:Math.round(padY+ch*(r+0.5)), w:Math.round(cw*0.9), h:Math.round(ch*0.9)});
+    }
+  }
+  return arr;
+}
+function autoRowsCols(n){
+  if(n<=1) return {cols:1,rows:1};
+  if(n<=2) return {cols:2,rows:1};
+  if(n<=4) return {cols:2,rows:2};
+  if(n<=6) return {cols:3,rows:2};
+  if(n<=9) return {cols:3,rows:3};
+  if(n<=12) return {cols:4,rows:3};
+  return {cols:4,rows:4};
+}
+function pt(p){ return "<point>"+p.x+" "+p.y+" "+p.w+" "+p.h+"</point>"; }
+
+/* ============ 资产类型配置 ============ */
+var FIXED_CELLS = {
+  "角色定妆转面": [
+    {t:"正面视图", d:"正对镜头，站姿 A-pose、双臂自然下垂略外张，五官、发型、领口、衣摆与鞋履完整可见"},
+    {t:"侧面视图", d:"90° 正侧身，肩线、耳廓、鼻梁轮廓、衣侧缝线与背部曲线完整"},
+    {t:"背面视图", d:"180° 背对镜头，后脑发型走向、背部结构、衣后片与下摆完整"},
+    {t:"3/4 侧视图", d:"45° 转角，可见一端耳与半张侧脸，交代面部立体与服装转折关系"}
+  ],
+  "道具四视图": [
+    {t:"正视", d:"正对镜头，完整交代正面轮廓、开口与比例"},
+    {t:"侧视", d:"90° 正侧，完整交代厚度、侧面结构与前后关系"},
+    {t:"顶视", d:"自上而下垂直俯视，交代顶面形状、开口与内部结构"},
+    {t:"45° 斜视", d:"45° 俯视斜角，同时交代体量、深度与材质转折"}
+  ]
+};
+var CONS = {
+  "角色定妆转面": "四视图为同一角色、同一次设定：脸型与五官比例、发型长度与走向、服装款式与配色、配饰数量与佩戴侧完全一致；头身比与身高一致，脚底基线对齐，头顶与脚部均不裁切；表情中性统一；衣襟开合与饰品位置不得镜像错位。",
+  "道具四视图": "四视图为同一物件、同一次设定：外形轮廓、尺寸比例、结构部件、主材与配色、表面做旧程度完全一致；四格同轴对齐、同一视平线，不放大不缩小；画面不出现手部、使用场景与投影。",
+  "表情集": "同一角色、同一造型、同一画风：头部角度统一（正面微侧 15°）、取景统一（锁骨以上）、肩线与发际位置固定；只改眉眼、嘴角与肌肉张力，脸型、发量、配饰不动；表情幅度真实克制，不夸张变形，眼神方向一致。",
+  "场景方位组": "同一场景、同一时间、同一套陈设：建筑结构与道具位置不得移动，只随机位变化；四格同轴，180° 反打不得越轴；色温一致，光源方向随机位自然调整；地面与墙面纹理跨格连续。",
+  "场景时间变体": "同一机位、同一构图、同一套陈设，只改时间与光照：建筑轮廓、道具位置、人物站位完全不动；色温按时刻递变（晨偏冷、黄昏偏金、夜偏青蓝），阴影方向随光位变化；材质反光程度随时间调整。",
+  "变装状态卡": "同一角色、同一脸型骨架：只更换服装、配饰与污损状态，发型长度与体态不变；各格站姿、镜头高度、取景范围一致；配色随造型方案变化但整体画风与肤色基调统一。",
+  "动作姿态库": "同一角色、同一造型、同一景别：全身入画、脚部完整；四肢不与身体交叉闭合、不遮挡面部；每个动作的重心与发力方向明确，起势与收势可辨；衣物褶皱随动作自然变化。",
+  "故事板": "同一部作品、同一画风与角色设定：四格按镜序推进，人物位置与视线方向跨格连续，正反打不得跳轴；景别递进合理，关键信息（动作与情绪）每格只表达一件事。"
+};
+var TYPE_LABEL = {
+  "角色定妆转面":"角色设定四视图（同一角色的多角度转面图）",
+  "道具四视图":"道具设定四视图（同一物件的多角度转面图）",
+  "表情集":"角色表情图集（情绪索引表）",
+  "场景方位组":"场景机位方位组（同一场景的 4 个机位）",
+  "场景时间变体":"场景时间变体（同机位不同时刻）",
+  "变装状态卡":"角色变装与状态卡（同一角色的多套造型）",
+  "动作姿态库":"关键动作姿态库",
+  "故事板":"故事板（按镜序的格状分镜）"
+};
+var USE = {
+  "角色定妆转面":"可直接作为建模、绑定与绘画的转面参考。",
+  "道具四视图":"可直接作为道具建模与贴图参考。",
+  "表情集":"作为分镜的情绪索引，镜头里只写表情号 E01–En，不再重复描述表情。",
+  "场景方位组":"作为同一场戏的机位库，后续分镜直接指定机位号，省掉重复设景。",
+  "场景时间变体":"同一场戏跨时刻复用，情绪推进只换光，不换场景。",
+  "变装状态卡":"剧情推进的造型对照，保证换装后仍是同一张脸。",
+  "动作姿态库":"打斗与关键动作的参考，解决手部与重心崩坏。",
+  "故事板":"导演预演与过稿用，按格核对叙事节奏与轴线。"
+};
+
+/* ============ 清单型资产的默认项 ============ */
+var LIST_DEFAULT = {
+  "表情集": ["平静","轻喜","愤怒","哀伤","惊讶","恐惧","厌恶","羞怯","沉思"],
+  "场景方位组": ["全景正打","全景反打","侧向中景","俯拍全景"],
+  "场景时间变体": ["晨光","正午","黄昏","夜灯"],
+  "变装状态卡": ["常服","战损","夜行","礼服"],
+  "动作姿态库": ["出剑起势","回眸","推门而入","跌倒撑地","施法抬手","负伤喘息"],
+  "故事板": ["林晚推门，逆光剪影","沈砚在案前抬头","两人隔桌对视，中景","林晚的手停在信纸边缘"]
+};
+var LIST_DESC = {
+  "表情集": '按“X”情绪调整眉眼与嘴角，其余五官不动，头部角度与肩线保持与前格一致',
+  "场景方位组": '机位取“X”，保持同轴，交代空间关系与人物走位',
+  "场景时间变体": '时间与光照为“X”，建筑与陈设完全不动，仅光色与阴影变化',
+  "变装状态卡": '换为“X”造型，脸型骨架与发型长度不变，站姿与取景一致',
+  "动作姿态库": '关键姿态“X”，全身入画，重心与发力方向清晰',
+  "故事板": '按镜序表现：X'
+};
+
+/* ============ 资产清单 ============ */
+function sheetItems(type){
+  if(FIXED_CELLS[type]) return FIXED_CELLS[type];
+  var raw = val("listInput") ? lines2arr(val("listInput")) : (LIST_DEFAULT[type]||[]);
+  if(type === "故事板" && val("boardInput")) raw = lines2arr(val("boardInput"));
+  var tpl = LIST_DESC[type] || '第 X 项';
+  return raw.map(function(t,i){
+    if(type === "表情集"){
+      var code = "E" + (i<9 ? "0"+(i+1) : (i+1));
+      return {t: code + " " + t, d: tpl.replace("X", t)};
+    }
+    return {t: t, d: tpl.replace("X", t)};
+  });
+}
+
+/* ============ 资产 / 多格资产提示词 ============ */
+function buildSheet(){
+  var type = curType(), items = sheetItems(type);
+  var cols, rows;
+  if(FIXED_CELLS[type]){
+    var g = val("sheetGrid").split("x");
+    cols = parseInt(g[0],10); rows = parseInt(g[1],10);
+  }else{
+    var rc = autoRowsCols(items.length); cols = rc.cols; rows = rc.rows;
+  }
+  var cells = gridCells(cols, rows);
+  var subject = val("subject") || "（待补充设定）";
+  var style = picked("style")[0] || "国漫赛璐璐";
+  var light = val("light"), color = val("color");
+  var mats = picked("material"), bg = val("sheetBg"), label = val("sheetLabel");
+  var n = Math.min(items.length, cells.length);
+  var L = [];
+  L.push("【资产类型】" + (TYPE_LABEL[type]||type) + "：" + subject);
+  if(anchorBlock().length) anchorBlock().forEach(function(x){ L.push(x); });
+  L.push("【格数与排布】画面中恰好 " + n + " 格，按 " + cols + "×" + rows + " 等分；采用 0–1000 归一化坐标，<point>中心X 中心Y 宽 高</point> 表示每格范围，原点左上、X 向右、Y 向下；坐标与分格线不出现在画面中：");
+  for(var i=0;i<n;i++){
+    L.push("  " + (i+1) + ". " + items[i].t + "：" + items[i].d + "，" + pt(cells[i]) + "。");
+  }
+  L.push("【一致性约束】" + (CONS[type]||""));
+  if(bg === "同场景"){
+    L.push("【背景与光线】沿用场景锚中的环境作为统一底色，四格取景同一位置，无额外道具与投影；全图同一主光方向与色温。");
+  }else{
+    L.push("【背景与光线】统一" + bg + "底，无场景、无额外道具、无地面阴影；全图同一主光方向与色温，明暗关系一致。");
+  }
+  L.push("【画面风格】" + style + "，" + color + "，光线" + light + "；各格画风与线宽一致，不混入其他画风。");
+  var labels = null;
+  if(label === "cn") labels = items.slice(0,n).map(function(x){ return x.t; });
+  else if(label === "en") labels = items.slice(0,n).map(function(x,i){
+    if(FIXED_CELLS[type]) return type==="角色定妆转面" ? ["FRONT","SIDE","BACK","THREE-QUARTER"][i] : ["FRONT","SIDE","TOP","45° VIEW"][i];
+    return "V" + (i<9 ? "0"+(i+1) : (i+1));
+  });
+  if(labels){
+    L.push("【视图标签】每格底部居中一行小号" + (label==="en"?"英文":"中文") + "标签：" + labels.map(function(t){ return "“"+t+"”"; }).join("、") + "；字重轻、与底色柔和对比，不遮挡主体，不出现其他文字。");
+  }else{
+    L.push("【视图标签】不添加任何文字、编号与箭头标识，保持画面干净。");
+  }
+  if(mats.length) L.push("【材质与细节】" + mats.join("、") + "；各格材质表现一致，纹理清晰但不过度锐化。");
+  else if(FIXED_CELLS[type]) L.push("【材质与细节】" + (type==="角色定妆转面" ? "服装面料、皮肤、发丝与配饰材质区分明确" : "主材与辅材区分明确，高光与磨损痕迹合理") + "，四面质感一致。");
+  L.push("【排版】" + cols + "×" + rows + " 等分排列，格间距均匀、四周留白一致；不画分格线与裁切框，主体完整落在各自格内。");
+  L.push("【用途】" + (USE[type]||""));
+  L.push("【排除项】不要多于或少于 " + n + " 格、不要重复同一格内容、不要裁切主体、不要画框与网格线、不要文字乱码、不要水印。");
+  return {text: L.join("\n"), meta: {kind:"sheet", type:type, ratio:"16:9", items:n, cells:cols+"×"+rows, label:label}};
+}
+
+/* ============ 分镜单帧 / 首尾帧对 ============ */
+function axisText(axis){
+  return axis && axis.indexOf("B")===0
+    ? "人物居画面右侧，视线朝画面左侧；机位保持在轴线 B 侧"
+    : "人物居画面左侧，视线朝画面右侧；机位保持在轴线 A 侧";
+}
+function buildShot(pair, row){
+  row = row || {};
+  var ratio = row.ratio || val("ratio");
+  var size = row.size || val("sSize");
+  var angle = row.angle || val("sAngle");
+  var axis = row.axis || val("sAxis");
+  var cid = (row.char || val("sChar") || "").trim();
+  var expr = (row.expr || val("sExpr") || "").trim();
+  var action = (row.action || val("sAction") || "").trim();
+  var line = (row.line || val("sLine") || "").trim();
+  var dur = (row.dur || val("sDur") || "").trim();
+  var move = (row.move || val("sMove") || "固定");
+  var time = (row.time || val("sTime") || "日-午");
+  var safe = val("sSafe") === "1";
+  var emo = val("sEmo");
+  var subject = val("subject");
+  var style = picked("style")[0];
+  var light = val("light"), color = val("color");
+  var cl = charLine(cid);
+
+  var L = [];
+  L.push("【镜号】" + (row.shot || "本镜") + (row.scene ? " · 场次 " + row.scene : ""));
+  if(useAnchors() && anchorStyle()) L.push("【画风锚】" + anchorStyle());
+  if(useAnchors() && anchorScene()) L.push("【场景锚】" + anchorScene());
+  L.push("【角色锚点】" + (cl ? (cid + "：" + cl) : (cid ? "角色 " + cid + "（锚点库未登记，需补描述）" : (subject || "（待补充主体）"))));
+  var shotDesc = subject || "";
+  if(action) shotDesc = shotDesc ? shotDesc + "；动作：" + action : "动作：" + action;
+  if(pair) L.push("【首帧·本镜画面】" + (shotDesc || "（待补充）"));
+  else L.push("【本镜画面】" + (shotDesc || "（待补充）"));
+  L.push("【景别与机位】" + size + "，" + angle + "机位，" + ratio + " 画幅；" + axisText(axis) + "，同场次反打必须换到另一侧，不得跳轴。");
+  L.push("【表情与情绪】" + (expr ? "表情号 " + expr + "，" : "") + "情绪强度" + emo + "；眉眼与嘴角变化与台词情绪对应，眼神有明确落点。");
+  if(line) L.push("【台词 / 音效】“" + line + "”；口型与语气匹配该情绪强度。");
+  L.push("【光线】" + time + "，" + light + "，" + color + "；主体与背景明暗分离，面部不出现死黑或过曝。");
+  L.push("【构图与安全区】" + (safe ? "竖屏构图主体占画面中部约 65%，顶部留 10%、底部留 15% 给字幕与 UI，主体不贴边；" : "满构图，主体可贴近边缘但不得裁切；") + "视觉重心落在" + (axis.indexOf("B")===0 ? "右" : "左") + "三分之一处。");
+  L.push("【运镜与可动性】" + move + "；" + (pair ? "首帧必须留运动空间：重心略偏移、衣摆单侧飘动、四肢不交叉闭合、视线有落点。" : "画面适合继续运动：主体朝向留出运动方向的空间，避免静态闭合构图。"));
+  if(dur) L.push("【时长】" + dur + " 秒。");
+  if(pair){
+    var change = val("pairChange"), note = val("pairNote");
+    L.push("");
+    L.push("【尾帧·同机位】与首帧同机位、同景别、同画幅、同角色造型，只改变：" + change + "。");
+    if(note) L.push("【尾帧变化描述】" + note);
+    L.push("【衔接约束】首尾帧的机位、焦距、光位、背景结构保持一致，主体位移与形变在合理范围内（叠化偏差不超过 5%），不得改变服装配色与场景陈设。");
+  }
+  L.push("【排除项】不要文字乱码、不要多余手指与肢体穿透、不要画框与分镜线、不要画面变形、不要水印。");
+  return {text: L.join("\n"), meta: {kind: pair ? "pair" : "shot", ratio: ratio, hasChar: !!cl, hasAction: !!action}};
+}
+
+/* ============ 封面 ============ */
+function buildCover(){
+  var style = picked("style")[0];
+  var title = val("cTitle"), sub = val("cSub"), layout = val("cLayout"), lv = val("cLevel");
+  var subject = val("subject") || "（待补充主体）";
+  var L = [];
+  L.push("【用途】漫剧竖版封面 / 平台主图");
+  L.push("【版式】" + layout + "，整体左右对称或三分法构图，主体与文字分区不互相压盖。");
+  L.push("【主体】" + subject);
+  if(useAnchors() && anchorStyle()) L.push("【画风锚】" + anchorStyle());
+  L.push("【画风】" + style + "，" + val("color") + "，光线" + val("light") + "；主体面部受光清晰，背景可压暗以突出人物。");
+  L.push("【主标题】画面文字为“" + (title || "（待补充）") + "”，占画面高度 18–22%，粗字重、高对比，笔画完整不粘连；" + (lv === "仅主标题" ? "不添加副标题。" : "置于版面上部或下部主视觉区。"));
+  if(lv !== "仅主标题" && sub) L.push("【副标题】画面文字为“" + sub + "”，字号为主标题的 1/3，行距紧凑，与主标题同侧对齐。");
+  L.push("【安全区】顶部 8%、底部 12% 留出平台标识与操作区，标题与人物面部不进入该区域；画面四角留出至少 20px 呼吸位。");
+  L.push("【材质与细节】" + (picked("material").length ? picked("material").join("、") : "主体材质区分明确，文字边缘锐利") + "；不出现多余装饰字与描边发光。");
+  L.push("【排除项】不要错字与乱码、不要文字压脸、不要多层描边、不要水印与二维码、不要人物裁切。");
+  return {text: L.join("\n"), meta: {kind:"cover", ratio: val("ratio")}};
+}
+
+/* ============ 评分 ============ */
+function evaluate(p){
+  var t = p.meta.kind, d = [];
+  if(t === "sheet"){
+    var subject = val("subject");
+    d.push({k:"设定完整", w:20, v: subject ? (subject.length>=15?1:subject.length>=8?0.8:0.6) : 0});
+    d.push({k:"格数构成", w:15, v: p.meta.items ? 1 : 0});
+    d.push({k:"一致性约束", w:15, v: 1});
+    d.push({k:"背景与光线", w:10, v: 1});
+    d.push({k:"材质质感", w:10, v: picked("material").length ? 1 : 0.85});
+    d.push({k:"画风统一", w:10, v: picked("style").length ? 1 : 0.7});
+    d.push({k:"标签规范", w:10, v: 1});
+    d.push({k:"排版分格", w:5, v: 1});
+    d.push({k:"排除约束", w:5, v: 1});
+  }else if(t === "cover"){
+    d.push({k:"主体明确", w:25, v: val("subject") ? 1 : 0});
+    d.push({k:"标题文字", w:20, v: val("cTitle") ? 1 : 0.3});
+    d.push({k:"版式结构", w:20, v: 1});
+    d.push({k:"安全区", w:15, v: 1});
+    d.push({k:"画风统一", w:10, v: 1});
+    d.push({k:"排除约束", w:10, v: 1});
+  }else{
+    var act = val("sAction"), cid = val("sChar"), cl = cid ? charLine(cid) : "";
+    d.push({k:"镜头信息", w:20, v: (val("sSize") && val("sAngle")) ? 1 : 0.6});
+    d.push({k:"角色锚定", w:15, v: cl ? 1 : (val("subject") ? 0.65 : 0.2)});
+    d.push({k:"空间关系", w:15, v: 1});
+    d.push({k:"动作可动性", w:15, v: act ? 1 : 0.5});
+    d.push({k:"光线时刻", w:10, v: 1});
+    d.push({k:"构图安全区", w:10, v: 1});
+    d.push({k:"画风统一", w:10, v: picked("style").length ? 1 : 0.7});
+    d.push({k:"排除约束", w:5, v: 1});
+  }
+  var total = Math.round(d.reduce(function(sum,x){ return sum + x.w*x.v; }, 0));
+  return {dims:d, total:total};
+}
+
+/* ============ 迭代建议 ============ */
+function tipsOf(p, sc){
+  var tips = [], kind = p.meta.kind;
+  if(kind === "sheet"){
+    if(!val("subject")) tips.push("<b>必须补设定</b>：多格资产最怕设定含糊，先写身份/结构，再谈风格。");
+    else if(val("subject").length < 15) tips.push("<b>设定过短</b>：补发型走向、服装层次、配饰佩戴侧（道具补结构部件与做旧），否则各格会自行发挥。");
+    if(p.meta.type === "表情集") tips.push("<b>情绪编号已生成</b>：分镜里只写 E01–E09 即可，不要再重复描述表情，避免两处冲突。");
+    if(p.meta.type === "场景方位组") tips.push("<b>轴线纪律</b>：正打与反打必须关于轴线对称，出图后用陈设位置核对是否越轴。");
+    if(!picked("material").length) tips.push("<b>未指定材质</b>：加 1–2 个质感词（布料褶皱 / 金属高光 / 木纹旧化），跨格一致性主要靠材质表达。");
+    if(p.meta.label !== "none") tips.push("<b>已启用标签</b>：建模参考建议关掉标签，交付说明图再开。");
+  }else if(kind === "cover"){
+    if(!val("cTitle")) tips.push("<b>缺主标题</b>：封面没有标题等于废图，先定 2–5 字主标。");
+    if(!val("subject")) tips.push("<b>缺主体</b>：封面主体建议只留 1 人 + 1 关键道具，信息过载会糊。");
+    tips.push("<b>文字是最大风险</b>：Seedream 出字不稳，标题建议出图后进设计工具排版，别硬赌模型。");
+  }else{
+    if(!val("sChar") && !val("subject")) tips.push("<b>缺角色锚定</b>：先填角色 ID 并在锚点库登记，否则每镜都是新脸。");
+    else if(val("sChar") && !charLine(val("sChar"))) tips.push("<b>角色未登记</b>：「" + val("sChar") + "」不在角色锚点库，跨镜一致性无法保证。");
+    if(!val("sAction")) tips.push("<b>缺动作</b>：一句动词短语即可（推门 / 回眸 / 按住手腕），没有动作就没有构图依据。");
+    if(!anchorStyle()) tips.push("<b>画风锚为空</b>：把风格写死成一段固定句，逐字复用到每条分镜，这是最便宜的防漂移手段。");
+    if(p.meta.kind === "pair") tips.push("<b>首尾帧检查</b>：出图后叠化对比，机位与背景结构偏移超过 5% 就重出首帧，不要靠尾帧硬救。");
+    else tips.push("<b>可动性检查</b>：首帧若四肢闭合、重心居中，转视频时容易穿帮；先看是否留了运动方向。");
+  }
+  if(sc.total >= 92) tips.push("<b>已达高分区</b>：可直接投放；不满意时优先换种子，而不是继续堆词。");
+  if(!tips.length) tips.push("结构完整，按实际画面微调细节词即可。");
+  return tips;
+}
+
+/* ============ 渲染 ============ */
+var lastPrompt = "";
+function setScore(sc){
+  var num = document.getElementById("scoreNum"), ring = document.getElementById("ring");
+  num.textContent = sc.total;
+  var deg = Math.round(360 * sc.total / 100);
+  var col = sc.total >= 90 ? "#12a06b" : sc.total >= 75 ? "#3b6cff" : "#d98200";
+  ring.style.background = "conic-gradient(" + col + " " + deg + "deg, #e9edf8 " + deg + "deg)";
+  var verdict = document.getElementById("verdict");
+  verdict.textContent = sc.total >= 90 ? "可直接投放" : sc.total >= 75 ? "可用，建议微调" : "信息不足，需补要素";
+  verdict.className = "badge " + (sc.total >= 90 ? "g" : sc.total >= 75 ? "y" : "r");
+  document.getElementById("bars").innerHTML = sc.dims.map(function(x){
+    var pct = Math.round(x.v*100), cls = pct>=100?"ok":pct>=70?"":"low";
+    return '<div class="bar"><span>' + x.k + '</span><span class="track"><span class="fill ' + cls + '" style="width:' + pct + '%"></span></span><span>' + Math.round(x.w*x.v) + "/" + x.w + "</span></div>";
+  }).join("");
+  document.getElementById("tips").innerHTML = tipsOf(window.__lastP, sc).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+}
+function render(){
+  var t = curType();
+  if(t === "分镜批量"){ toast("批量模式请用「解析并生成整集提示词」"); return; }
+  var p;
+  if(FIXED_CELLS[t] || LIST_DEFAULT[t]) p = buildSheet();
+  else if(t === "分镜单帧") p = buildShot(false);
+  else if(t === "首尾帧对") p = buildShot(true);
+  else p = buildCover();
+  window.__lastP = p; lastPrompt = p.text;
+  document.getElementById("promptOut").value = p.text;
+  var chars = p.text.replace(/\s/g,"").length;
+  var extra = p.meta.kind === "sheet" ? " · " + p.meta.cells + " 格 · 共 " + p.meta.items + " 项"
+            : p.meta.kind === "shot" ? " · " + p.meta.ratio
+            : p.meta.kind === "pair" ? " · 首帧 + 尾帧" : " · 封面";
+  document.getElementById("statLine").textContent = "字数约 " + chars + " 字 · 段落 " + p.text.split("\n").filter(Boolean).length + " 段" + extra;
+  setScore(evaluate(p));
+}
+
+/* ============ 类型切换 ============ */
+var lastType = "", lastListType = "";
+function show(id, on){ var e=document.getElementById(id); if(e) e.classList.toggle("show", !!on); }
+function syncType(){
+  var t = curType();
+  var isFixed = !!FIXED_CELLS[t], isList = !!LIST_DEFAULT[t] && t !== "故事板";
+  show("pSheet", isFixed || isList || t === "故事板");
+  show("pList", isList);
+  show("pShot", t === "分镜单帧" || t === "首尾帧对");
+  show("pPair", t === "首尾帧对");
+  show("pCover", t === "封面海报");
+  show("pBoard", t === "故事板");
+  document.getElementById("gridWrap").style.display = isFixed ? "block" : "none";
+  document.getElementById("batchCard").style.display = (t === "分镜批量") ? "block" : "none";
+  var anyPanel = isFixed || isList || t === "故事板" || t === "分镜单帧" || t === "首尾帧对" || t === "封面海报";
+  document.getElementById("typeCard").style.display = anyPanel ? "block" : "none";
+  document.getElementById("outTitle").textContent = t;
+
+  var label = document.getElementById("subjectLabel"), ph = document.getElementById("subject");
+  var map = {
+    "角色定妆转面": ["角色设定（必填）：身份 / 体型 / 发型 / 服装 / 配饰 / 气质", "例：25 岁东方女性侠客，身高 170，黑高马尾红绳束发，深青交领短打配皮质护腕，神情冷静"],
+    "道具四视图": ["道具设定（必填）：类型 / 尺寸 / 结构部件 / 主材 / 配色 / 做旧", "例：1930 年代黄铜煤油提灯，高 28cm，六角玻璃罩、铁质提梁、可调灯芯旋钮，铜面有划痕与绿锈"],
+    "表情集": ["角色设定（必填）：身份 / 年龄 / 发型 / 服装 / 配饰", "例：林晚，25 岁，黑长直低马尾，深青交领长衫，左手腕红绳，气质偏冷"],
+    "场景方位组": ["场景设定（必填）：地点 / 结构 / 陈设 / 时间", "例：老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸，午后斜光"],
+    "场景时间变体": ["场景设定（必填）：地点 / 结构 / 陈设", "例：老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸"],
+    "变装状态卡": ["角色设定（必填）：身份 / 脸型 / 发型 / 体态", "例：林晚，25 岁，鹅蛋脸，黑长直低马尾，身高 168，肩背挺直"],
+    "动作姿态库": ["角色设定（必填）：身份 / 造型 / 体型", "例：林晚，深青交领短打，黑长直低马尾，身高 168，持一柄窄刃长剑"],
+    "故事板": ["本段戏（必填）：整段叙事一句话", "例：林晚夜探书房，与沈砚在案前对峙，发现信纸被动过"],
+    "分镜单帧": ["本镜画面（必填）：谁 + 在做什么 + 朝向", "例：林晚站在门内，指尖抵住门缝，侧脸看向画面右侧，肩线略微后撤"],
+    "首尾帧对": ["本镜画面（必填）：首帧的人物与动作", "例：林晚站在门内，指尖抵住门缝，侧脸看向画面右侧"],
+    "封面海报": ["封面主体（必填）：谁 + 姿态 + 情绪", "例：林晚侧身回望，右手握剑垂在身侧，眼神冷静，背景是夜色中的书房门"],
+    "分镜批量": ["可选：整集的一句话母题（会并入每条提示词）", "例：雨夜夺信——全片冷调，书房与巷口两组场景"]
+  };
+  if(map[t]){ label.textContent = map[t][0]; ph.placeholder = map[t][1]; }
+
+  if(isList){
+    document.getElementById("listLabel").textContent = {
+      "表情集":"情绪清单（一行一个，自动编号 E01…）",
+      "场景方位组":"机位清单（一行一个，建议 4 条）",
+      "场景时间变体":"时间/光照清单（一行一个）",
+      "变装状态卡":"造型方案清单（一行一个）",
+      "动作姿态库":"动作清单（一行一个）"
+    }[t] || "清单";
+    document.getElementById("listNote").textContent = "每行生成一格；格数会决定排布（≤4 田字、≤6 二×三、≤9 九宫、≤12 四×三）。";
+    if(lastListType !== t){
+      document.getElementById("listInput").value = (LIST_DEFAULT[t]||[]).join("\n");
+      lastListType = t;
+    }
+  }
+  if(t === "故事板" && lastListType !== t){
+    document.getElementById("boardInput").value = (LIST_DEFAULT["故事板"]||[]).join("\n");
+    lastListType = t;
+  }
+  var ratioMap = {
+    "角色定妆转面":"16:9","道具四视图":"16:9","表情集":"1:1","场景方位组":"1:1",
+    "场景时间变体":"1:1","变装状态卡":"1:1","动作姿态库":"1:1","故事板":"16:9",
+    "分镜单帧":"9:16","首尾帧对":"9:16","封面海报":"2:3","分镜批量":"9:16"
+  };
+  if(lastType !== t && ratioMap[t]) document.getElementById("ratio").value = ratioMap[t];
+  lastType = t;
+  document.getElementById("batchCardOut").style.display = (t === "分镜批量" && window.__batch && window.__batch.length) ? "block" : "none";
+  if(t !== "分镜批量") document.getElementById("batchCardOut").style.display = "none";
+  if(t !== "分镜批量") document.getElementById("scoreCard").style.display = "block";
+}
+
+/* ============ CSV 工具 ============ */
+function toCSV(rows){
+  return rows.map(function(r){
+    return r.map(function(c){
+      var v = (c === undefined || c === null) ? "" : String(c);
+      return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+    }).join(",");
+  }).join("\n");
+}
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var rows=[], row=[], cur="", q=false, i=0;
+  while(i < text.length){
+    var ch = text[i];
+    if(q){
+      if(ch === '"'){ if(text[i+1] === '"'){ cur += '"'; i += 2; continue; } q=false; i++; continue; }
+      cur += ch; i++; continue;
+    }
+    if(ch === '"'){ q=true; i++; continue; }
+    if(ch === ","){ row.push(cur); cur=""; i++; continue; }
+    if(ch === "\n"){ row.push(cur); rows.push(row); row=[]; cur=""; i++; continue; }
+    cur += ch; i++;
+  }
+  if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return c.trim() !== ""; }); });
+}
+var HEAD_MAP = {
+  "镜号":"shot","场次":"scene","景别":"size","机位":"angle","轴线侧":"axis",
+  "角色id":"char","角色ID":"char","表情号":"expr","动作":"action","台词":"line",
+  "时长s":"dur","时长":"dur","运镜":"move","光线":"time","比例":"ratio"
+};
+function rowsToObjects(rows){
+  if(!rows.length) return [];
+  var head = rows[0].map(function(h){ return h.trim(); });
+  var keys = head.map(function(h){
+    if(HEAD_MAP[h]) return HEAD_MAP[h];
+    var low = h.toLowerCase();
+    for(var k in HEAD_MAP){ if(k.toLowerCase() === low) return HEAD_MAP[k]; }
+    return "";
+  });
+  return rows.slice(1).map(function(r){
+    var o = {};
+    keys.forEach(function(k, idx){ if(k) o[k] = (r[idx]||"").trim(); });
+    if(o.axis){ o.axis = (/b|右/i.test(o.axis)) ? "B 侧" : "A 侧"; }
+    return o;
+  }).filter(function(o){ return o.shot || o.action || o.char; });
+}
+
+/* ============ 批量构建 ============ */
+function checkRow(r, prev){
+  var issues = [];
+  if(!r.shot) issues.push("缺镜号");
+  if(!r.size) issues.push("缺景别");
+  if(!r.char) issues.push("缺角色ID");
+  if(r.char && !charLine(r.char)) issues.push("角色未登记");
+  if(prev && r.scene && prev.scene === r.scene && prev.axis && r.axis && prev.axis[0] !== r.axis[0] &&
+     r.angle !== "过肩" && r.angle !== "正反打") issues.push("疑似越轴");
+  return issues;
+}
+function renderBatch(rows){
+  var out = [], prev = null, problems = 0;
+  rows.forEach(function(r, i){
+    var p = buildShot(false, r);
+    var issues = checkRow(r, prev);
+    if(issues.length) problems++;
+    out.push({row:r, prompt:p.text, issues:issues});
+    prev = r;
+  });
+  window.__batch = out;
+  var totalChars = out.reduce(function(sum,x){ return sum + x.prompt.replace(/\s/g,"").length; }, 0);
+  document.getElementById("batchStat").innerHTML =
+    "<span>镜数 <b>" + out.length + "</b></span>" +
+    "<span>平均字数 <b>" + Math.round(totalChars/(out.length||1)) + "</b></span>" +
+    "<span>问题镜 <b style='color:" + (problems?"#c43c3c":"#0d8a5a") + "'>" + problems + "</b></span>";
+  document.querySelector("#batchTable tbody").innerHTML = out.map(function(x){
+    var badge = x.issues.length ? "badge r" : "badge g";
+    return "<tr><td>" + (x.row.shot||"-") + "</td><td>" + (x.row.scene||"-") + "</td>"
+      + "<td><span class='" + badge + "'>" + (x.issues.length ? x.issues.join(" / ") : "通过") + "</span></td>"
+      + "<td class='p'>" + x.prompt.replace(/</g,"&lt;") + "</td></tr>";
+  }).join("");
+  var tipArr = [];
+  if(problems) tipArr.push("<b>有 " + problems + " 镜存在问题</b>：按检查列修正后重跑，越轴镜优先换机位侧。");
+  if(rows.filter(function(r){ return r.char && !charLine(r.char); }).length) tipArr.push("<b>角色锚点不全</b>：在锚点库补登记缺失的角色，否则这几镜会各自长脸。");
+  if(!anchorStyle()) tipArr.push("<b>画风锚为空</b>：整集都会漂，先写死一段画风句再批量。");
+  tipArr.push("<b>导出后进表格</b>：CSV 可直接粘回飞书表格，一列提示词一列检查，拍完打勾。");
+  document.getElementById("batchTips").innerHTML = tipArr.map(function(x){ return "<li>"+x+"</li>"; }).join("");
+  document.getElementById("batchCardOut").style.display = "block";
+  document.getElementById("scoreCard").style.display = "none";
+  document.getElementById("promptOut").value = out.map(function(x){
+    return "===== " + (x.row.shot || "未编号") + " =====\n" + x.prompt;
+  }).join("\n\n");
+  lastPrompt = document.getElementById("promptOut").value;
+  document.getElementById("statLine").textContent = "已生成 " + out.length + " 条 · 平均 " + Math.round(totalChars/(out.length||1)) + " 字";
+  toast("已生成 " + out.length + " 条分镜提示词");
+}
+
+/* ============ 交互：类型切换 ============ */
+document.querySelectorAll(".chips").forEach(function(box){
+  var multi = box.dataset.multi === "1";
+  box.addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    if(multi){ chip.classList.toggle("on"); }
+    else{
+      box.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+      chip.classList.add("on");
+    }
+    if(box.dataset.group === "type"){
+      document.querySelectorAll('.chips[data-group="type"] .chip').forEach(function(c){ if(c !== chip) c.classList.remove("on"); });
+      syncType();
+    }
+  });
+});
+
+/* ============ 模板与导出 ============ */
+var TPL_ROWS = [
+  ["镜号","场次","景别","机位","轴线侧","角色ID","表情号","动作","台词","时长s","运镜","光线","比例"],
+  ["S01-01","1","中景","平视","A侧","LIN","E03","指尖抵住门缝推开","“别进来”","3","缓推","日-午","9:16"],
+  ["S01-02","1","近景","过肩","B侧","SY","E07","侧脸冷笑","—","2","固定","日-午","9:16"],
+  ["S01-03","2","全景","俯拍","A侧","LIN","E01","转身冲进雨里","“信我拿走了”","3","跟拍","雨-阴","9:16"],
+  ["S02-01","3","中景","平视","A侧","LIN","E05","撑伞站在巷口抬头","—","2","固定","夜-灯下","9:16"]
+];
+function download(name, text, type){
+  var blob = new Blob([text], {type: type || "text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+document.getElementById("dlTemplate").onclick = function(){
+  download("漫剧分镜表模板.csv", "\uFEFF" + toCSV(TPL_ROWS), "text/csv;charset=utf-8");
+  toast("模板已下载，用 Excel / 飞书表格打开填写");
+};
+document.getElementById("dlPrompts").onclick = function(){
+  if(!window.__batch || !window.__batch.length) return toast("先解析分镜表");
+  var rows = [["镜号","场次","景别","角色ID","提示词","检查"]];
+  window.__batch.forEach(function(x){
+    rows.push([x.row.shot||"", x.row.scene||"", x.row.size||"", x.row.char||"", x.prompt, x.issues.join(" / ") || "通过"]);
+  });
+  download("漫剧分镜提示词.csv", "\uFEFF" + toCSV(rows), "text/csv;charset=utf-8");
+  toast("已导出 " + window.__batch.length + " 条");
+};
+document.getElementById("copyAll").onclick = function(){
+  if(!lastPrompt) return toast("还没有内容");
+  navigator.clipboard.writeText(lastPrompt).then(function(){ toast("已复制全部"); }, function(){ toast("复制失败"); });
+};
+
+/* ============ 示例 ============ */
+var DEMO_ANCHOR = {
+  style: "国漫赛璐璐上色，线稿干净，8 头身，暖调胶片影调，柔光，皮肤有真实质感，背景适度虚化",
+  char: "LIN：林晚，25 岁，鹅蛋脸，黑长直低马尾，深青交领长衫，左手腕红绳，眉骨略高，神情偏冷\nSY：沈砚，28 岁，短碎发，墨灰长袍，右手戴玉扳指，眼尾略下垂，笑不达眼",
+  scene: "书房：老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸，墙面有梧桐影"
+};
+function demoFill(){
+  var t = curType();
+  var sub = document.getElementById("subject");
+  if(!val("aStyle")) document.getElementById("aStyle").value = DEMO_ANCHOR.style;
+  if(!val("aChar")) document.getElementById("aChar").value = DEMO_ANCHOR.char;
+  if(!val("aScene")) document.getElementById("aScene").value = DEMO_ANCHOR.scene;
+
+  if(t === "角色定妆转面"){ sub.value = "25 岁东方女性侠客，身高 170，黑色高马尾以红绳束起，深青交领短打配皮质护腕与宽束腰，小腿绑布带，长靴，神情冷静克制"; document.getElementById("sheetGrid").value = "1x4"; }
+  else if(t === "道具四视图"){ sub.value = "1930 年代黄铜煤油提灯，高 28cm，六角玻璃灯罩，铁质提梁，可调灯芯旋钮，铜面有细密划痕与局部氧化绿锈"; document.getElementById("sheetGrid").value = "1x4"; }
+  else if(t === "表情集"){ sub.value = "林晚，25 岁，黑长直低马尾，深青交领长衫，左手腕红绳，眉骨略高"; document.getElementById("listInput").value = "平静\n轻喜\n压抑的怒\n哀伤\n惊讶\n恐惧\n厌恶\n羞怯\n沉思"; }
+  else if(t === "场景方位组"){ sub.value = "老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸，午后斜光"; }
+  else if(t === "场景时间变体"){ sub.value = "老城木构书房，花格窗，榆木长案，案上青瓷灯与散落信纸"; }
+  else if(t === "变装状态卡"){ sub.value = "林晚，25 岁，鹅蛋脸，黑长直低马尾，身高 168，肩背挺直"; document.getElementById("listInput").value = "常服：深青交领长衫 + 布履\n战损：长衫撕口 + 血迹 + 发丝散乱\n夜行：窄袖黑衣 + 蒙面巾 + 短靴\n礼服：月白广袖 + 玉簪盘发"; }
+  else if(t === "动作姿态库"){ sub.value = "林晚，深青交领短打，黑长直低马尾，身高 168，持一柄窄刃长剑"; document.getElementById("listInput").value = "出剑起势\n回眸\n推门而入\n跌倒撑地\n施法抬手\n负伤喘息"; }
+  else if(t === "故事板"){ sub.value = "林晚夜探书房，与沈砚在案前对峙，发现信纸被动过"; document.getElementById("boardInput").value = "林晚推门，逆光剪影，全景\n沈砚在案前抬头，近景\n两人隔桌对视，中景，正反打\n林晚的手停在信纸边缘，大特写"; }
+  else if(t === "分镜单帧" || t === "首尾帧对"){
+    sub.value = "林晚站在门内，指尖抵住门缝，侧脸看向画面右侧，肩线略微后撤";
+    document.getElementById("sChar").value = "LIN";
+    document.getElementById("sExpr").value = "E03";
+    document.getElementById("sAction").value = "指尖抵住门缝，缓缓推开";
+    document.getElementById("sLine").value = "别进来";
+    document.getElementById("sDur").value = "3";
+    document.getElementById("sMove").value = "缓推";
+    if(t === "首尾帧对") document.getElementById("pairNote").value = "门被完全推开，她的肩膀转向镜头，视线落在地面";
+  }
+  else if(t === "封面海报"){
+    sub.value = "林晚侧身回望，右手握剑垂在身侧，眼神冷静，背景是夜色中的书房门";
+    document.getElementById("cTitle").value = "归墟纪";
+    document.getElementById("cSub").value = "她回了头，命就改了";
+  }
+  else if(t === "分镜批量"){
+    document.getElementById("csvPaste").value = toCSV(TPL_ROWS);
+  }
+  render();
+}
+
+/* ============ 按钮 ============ */
+document.getElementById("genBtn").onclick = function(){
+  if(curType() === "分镜批量") return toast("批量模式：先解析分镜表");
+  render(); toast("已生成提示词");
+};
+document.getElementById("demoBtn").onclick = function(){ demoFill(); };
+document.getElementById("resetBtn").onclick = function(){
+  document.getElementById("subject").value = "";
+  document.getElementById("promptOut").value = "";
+  document.getElementById("statLine").textContent = "—";
+  document.getElementById("scoreNum").textContent = "—";
+  document.getElementById("ring").style.background = "#e9edf8";
+  document.getElementById("bars").innerHTML = "";
+  document.getElementById("verdict").textContent = "未生成";
+  document.getElementById("verdict").className = "badge";
+  document.getElementById("tips").innerHTML = '<li class="note">生成后给出针对性改写建议。</li>';
+  document.getElementById("batchCardOut").style.display = "none";
+  document.getElementById("scoreCard").style.display = "block";
+  lastPrompt = ""; window.__batch = null;
+};
+document.getElementById("copyBtn").onclick = function(){
+  if(!lastPrompt) return toast("还没有内容");
+  navigator.clipboard.writeText(lastPrompt).then(function(){ toast("已复制"); }, function(){
+    document.getElementById("promptOut").select(); document.execCommand("copy"); toast("已复制");
+  });
+};
+document.getElementById("dlBtn").onclick = function(){
+  if(!lastPrompt) return toast("还没有内容");
+  download("漫剧-" + curType() + ".txt", lastPrompt);
+};
+
+/* ============ 批量交互 ============ */
+document.getElementById("parseCsv").onclick = function(){
+  var text = val("csvPaste");
+  if(!text && window.__csvText) text = window.__csvText;
+  if(!text) return toast("先粘贴表格或上传 CSV");
+  var rows = rowsToObjects(parseCSV(text));
+  if(!rows.length) return toast("没解析出数据，检查表头是否为「镜号,场次,景别,…」");
+  renderBatch(rows);
+};
+document.getElementById("csvFile").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    window.__csvText = rd.result;
+    document.getElementById("csvPaste").value = String(rd.result).slice(0, 4000);
+    var rows = rowsToObjects(parseCSV(rd.result));
+    if(rows.length) renderBatch(rows); else toast("文件里没解析到数据");
+  };
+  rd.readAsText(f, "UTF-8");
+});
+document.getElementById("demoCsv").onclick = function(){
+  document.getElementById("csvPaste").value = toCSV(TPL_ROWS);
+  toast("已填入示例分镜表");
+};
+document.getElementById("clearCsv").onclick = function(){
+  document.getElementById("csvPaste").value = ""; window.__csvText = "";
+  document.getElementById("batchCardOut").style.display = "none"; window.__batch = null;
+};
+
+/* ============ 锚点持久化 ============ */
+var AK = {style:"mc_a_style", char:"mc_a_char", scene:"mc_a_scene"};
+function saveAnchors(){
+  localStorage.setItem(AK.style, val("aStyle"));
+  localStorage.setItem(AK.char, val("aChar"));
+  localStorage.setItem(AK.scene, val("aScene"));
+  toast("锚点已保存到本机");
+}
+function loadAnchors(){
+  try{
+    ["style","char","scene"].forEach(function(k){
+      var v = localStorage.getItem(AK[k]);
+      if(v) document.getElementById("a" + k.charAt(0).toUpperCase() + k.slice(1)).value = v;
+    });
+  }catch(e){}
+}
+document.getElementById("saveAnchor").onclick = saveAnchors;
+document.getElementById("clearAnchor").onclick = function(){
+  ["aStyle","aChar","aScene"].forEach(function(id){ document.getElementById(id).value = ""; });
+  try{ localStorage.removeItem(AK.style); localStorage.removeItem(AK.char); localStorage.removeItem(AK.scene); }catch(e){}
+  toast("锚点已清空");
+};
+
+/* ============ 初始化 ============ */
+loadAnchors();
+syncType();
+</script>
+</body>
+</html>
