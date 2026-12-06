@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短剧人物视觉资产工作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#20242b;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 18px}
+h1{font-size:25px;margin:0 0 8px}
+.sub{color:#737b89;font-size:13px;margin-bottom:24px}
+.panel{background:white;border:1px solid #e2e5eb;
+border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
+input,textarea,select{width:100%;border:1px solid #dce0e6;
+border-radius:7px;padding:11px;font-size:14px;background:white;color:#20242b}
+textarea{min-height:85px;resize:vertical;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.stage{border:1px solid #dce0e6;background:white;border-radius:8px;
+padding:12px 8px;text-align:left;cursor:pointer;font-size:13px}
+.stage.active{border:2px solid #3478df;background:#eff5ff;color:#205bb5}
+.stage small{display:block;color:#818999;margin-top:5px;font-size:11px}
+button{border:0;border-radius:8px;padding:12px 18px;
+background:#2869cc;color:white;cursor:pointer;font-size:14px}
+button.secondary{background:#edf0f4;color:#333}
+button:hover{opacity:.88}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.output{background:#171d28;color:#e4eaf3;border-radius:9px;
+padding:16px;white-space:pre-wrap;min-height:150px;
+font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.tip{font-size:12px;color:#77808e;line-height:1.7}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.stages{grid-template-columns:repeat(2,1fr)}
+main{padding:18px 12px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>短剧人物视觉资产工作台</h1>
+<div class="sub">Character Identity & Visual Prompt Studio · 角色身份统一、阶段化生图、资产持续复用</div>
+
+<section class="panel">
+<h2>01 / 项目信息</h2>
+<div class="grid">
+<div>
+<label>项目名称</label>
+<input id="project" placeholder="例如：七日着魔">
+</div>
+<div>
+<label>角色名称 / ID</label>
+<input id="character" placeholder="例如：七日 / CHAR-001">
+</div>
+</div>
+<label>已确认的人物身份设定</label>
+<textarea id="identity" placeholder="简单描述即可。例如：少年男性，白色长发，月白长袍，外表平静，气质清冷。"></textarea>
+<label>已有视觉参考 / 已锁定的人物特征</label>
+<textarea id="reference" placeholder="例如：已经确认标准正脸，脸型偏瘦，眉眼细长。后续所有图片必须保持一致。"></textarea>
+</section>
+
+<section class="panel">
+<h2>02 / 选择生产阶段</h2>
+<div class="stages" id="stages">
+<button class="stage active" data-stage="0">01 角色身份锚点<small>标准脸、人物定妆</small></button>
+<button class="stage" data-stage="1">02 多角度定妆<small>三视图、四视图</small></button>
+<button class="stage" data-stage="2">03 人物表情集<small>表情、微表情</small></button>
+<button class="stage" data-stage="3">04 服装状态变体<small>服装、伤势、变身</small></button>
+<button class="stage" data-stage="4">05 人物场景绑定<small>场景、人物关系</small></button>
+<button class="stage" data-stage="5">06 分镜关键帧<small>构图、动作、景别</small></button>
+<button class="stage" data-stage="6">07 视频参考帧<small>首帧、尾帧、动作</small></button>
+<button class="stage" data-stage="7">08 一致性修复<small>脸部漂移、局部重绘</small></button>
+</div>
+</section>
+
+<section class="panel">
+<h2>03 / 当前生图需求</h2>
+<div class="grid">
+<div>
+<label>画面比例</label>
+<select id="ratio">
+<option>9:16 竖屏短剧</option>
+<option>16:9 横屏</option>
+<option>1:1 方形</option>
+<option>3:4 人物立绘</option>
+<option>自适应，由任务决定</option>
+</select>
+</div>
+<div>
+<label>艺术风格</label>
+<select id="style">
+<option>沿用项目已确定的视觉风格</option>
+<option>中国玄幻电影级3D写实</option>
+<option>真人影视级写实摄影</option>
+<option>高品质3D动画电影</option>
+<option>2D国风插画</option>
+<option>用户自定义</option>
+</select>
+</div>
+</div>
+<label>简单描述：这次想生成什么？</label>
+<textarea id="description" placeholder="例如：生成七日的正面、45度和侧面三视图，白色长发，月白长袍，保持同一张脸，背景纯灰色。"></textarea>
+<label>特殊要求 / 不允许出现的问题</label>
+<textarea id="constraints" placeholder="例如：不能改变脸型、不能改变眼睛比例、不能出现文字、不能改变发色。"></textarea>
+<label>已有图片或参考素材说明（选填）</label>
+<textarea id="assets" placeholder="例如：使用上一阶段确认的标准脸作为唯一身份参考。"></textarea>
+</section>
+
+<section class="panel">
+<h2>04 / 提示词任务单</h2>
+<div class="tip">点击生成任务单后，将内容复制到 ChatGPT 对话中。我会根据当前阶段，将你的简单描述转化为完整的专业生图提示词，而不是只做文字扩写。</div>
+<div class="actions">
+<button onclick="generate()">生成任务单</button>
+<button class="secondary" onclick="resetForm()">重置输入</button>
+</div>
+<div style="margin-top:16px">
+<div class="output" id="output">等待生成任务单……</div>
+</div>
+<div class="actions">
+<button onclick="copyResult()">复制任务单</button>
+</div>
+</section>
+</main>
+
+<script>
+const stageNames=[
+"角色身份锚点","多角度定妆","人物表情集","服装与状态变体",
+"人物场景绑定","分镜关键帧","视频参考帧","一致性修复"
+];
+
+const stageRules=[
+"建立唯一标准人脸。重点控制脸型、五官比例、年龄、辨识度。不要过度美化或随意改变人物特征。",
+"以已确认标准脸为身份基准，生成多个角度。保持头部比例、五官、发际线一致，避免不同视角变成不同人物。",
+"以标准脸为身份基准，控制表情变化。区分面部肌肉、眼神、嘴部和情绪，不允许表情变化导致换脸。",
+"保持同一人物身份，只允许改变指定服装、配饰、伤势或力量状态。明确哪些特征固定、哪些特征允许变化。",
+"将已经确认的人物放入指定场景。控制人物外观、空间位置、光照、人物关系和场景透视。",
+"依据分镜要求生成电影级关键帧。明确景别、机位、视线、人物位置、动作、构图和光影。",
+"围绕视频生成建立可靠参考帧。明确主体动作、镜头运动、人物状态、首尾帧关系和身份保持约束。",
+"针对已有图片的问题进行局部修复。明确需要修改的区域和必须保留的区域，禁止无关区域发生变化。"
+];
+
+let current=0;
+document.querySelectorAll(".stage").forEach(b=>{
+ b.addEventListener("click",()=>{
+ current=Number(b.dataset.stage);
+ document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ });
+});
+
+function val(id){return document.getElementById(id).value.trim()}
+
+function generate(){
+ const data={
+  project:val("project")||"未指定",
+  character:val("character")||"未指定",
+  identity:val("identity")||"待补充",
+  reference:val("reference")||"无",
+  stage:stageNames[current],
+  rules:stageRules[current],
+  ratio:val("ratio"),
+  style:val("style"),
+  description:val("description")||"请根据已有资料设计",
+  constraints:val("constraints")||"请补充必要的质量约束",
+  assets:val("assets")||"无"
+ };
+ const result=`请作为专业短剧视觉导演、角色设计师和AI生图提示词工程师，为我生成当前阶段的专业生图提示词。
+
+【项目】${data.project}
+【角色】${data.character}
+
+【已确认人物身份】
+${data.identity}
+
+【已有身份锚点及参考资料】
+${data.reference}
+
+【当前生产阶段】
+${data.stage}
+
+【本阶段控制原则】
+${data.rules}
+
+【本次具体需求】
+${data.description}
+
+【画面比例】
+${data.ratio}
+
+【艺术风格】
+${data.style}
+
+【额外参考素材】
+${data.assets}
+
+【特别约束】
+${data.constraints}
+
+【你的任务】
+1. 理解当前阶段真正需要生产的视觉资产。
+2. 将简单描述转化为可直接用于AI生图模型的完整专业提示词。
+3. 明确人物身份锁定、五官、发型、服装、姿态、构图、光照、材质及背景等必要约束。
+4. 区分不可改变的身份特征与本次允许变化的视觉特征。
+5. 提供正向提示词和负面提示词。
+6. 如果需要多视图或多张图片，明确每张图片的独立生成要求，不能让多张脸出现身份差异。
+7. 不擅自改变已确认的人物设定；信息不足时指出关键缺口。
+8. 提示词应适配当前阶段，而不是把所有阶段的要求混在一起。
+
+【输出格式】
+A. 本次视觉目标
+B. 人物身份与一致性约束
+C. 正向生图提示词（可直接复制）
+D. 负面提示词
+E. 图片验收标准
+F. 下一阶段建议
+
+注意：不要直接生成图片。先输出可执行的专业生图提示词。`;
+ document.getElementById("output").textContent=result;
+}
+
+async function copyResult(){
+ const t=document.getElementById("output").textContent;
+ if(t==="等待生成任务单……"){alert("请先生成任务单");return}
+ try{
+  await navigator.clipboard.writeText(t);
+  alert("任务单已复制，可以粘贴到 ChatGPT");
+ }catch(e){alert("复制失败，请手动选择任务单复制")}
+}
+function resetForm(){
+ ["project","character","identity","reference","description","constraints","assets"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("output").textContent="等待生成任务单……";
+}
+</script>
+</body>
+</html>
