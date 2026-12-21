@@ -126,16 +126,29 @@ footer{color:var(--sub);font-size:11.5px;margin-top:18px;text-align:center;line-
 <section class="card">
 <h2><i></i>一、产出类型</h2>
 <label class="f first">资产 · 一次性投入</label>
-<div class="chips" data-group="type" data-cat="asset">
-<span class="chip type">角色脸身分离图</span><span class="chip type">角色定装转面</span><span class="chip type">角色定装四视图</span><span class="chip type">面部特写</span><span class="chip type">表情集</span><span class="chip type">设定总表</span><span class="chip type">场景方位组</span><span class="chip type">场景时间变体</span><span class="chip type">道具四视图</span><span class="chip type">变装状态卡</span><span class="chip type">动作姿态库</span><span class="chip type">故事板</span>
+<label class="f first" style="margin-top:0">① 结构层 · 先定空间再排戏</label>
+<div class="chips" data-group="type" data-cat="plan">
+<span class="chip type">场景布局微缩图</span><span class="chip type">场景调度站位图</span>
 </div>
-<label class="f">镜头 · 每集消耗</label>
+<label class="f">② 资产层 · 角色</label>
+<div class="chips" data-group="type" data-cat="char">
+<span class="chip type">角色脸身分离图</span><span class="chip type">角色定装转面</span><span class="chip type">角色定装四视图</span><span class="chip type">面部特写</span><span class="chip type">表情集</span><span class="chip type">设定总表</span><span class="chip type">服装分解图</span><span class="chip type">角色年龄演变图</span><span class="chip type">变装状态卡</span><span class="chip type">动作姿态库</span>
+</div>
+<label class="f">② 资产层 · 场景</label>
+<div class="chips" data-group="type" data-cat="scene">
+<span class="chip type">场景方位组</span><span class="chip type">场景时间变体</span><span class="chip type">光影设定图</span>
+</div>
+<label class="f">② 资产层 · 物件与特效</label>
+<div class="chips" data-group="type" data-cat="prop">
+<span class="chip type">道具四视图</span><span class="chip type">道具持握示意</span><span class="chip type">妖兽三视图</span><span class="chip type">特效法术设计图</span>
+</div>
+<label class="f">③ 镜头层 · 每集消耗</label>
 <div class="chips" data-group="type" data-cat="shot">
-<span class="chip type on">分镜单帧</span><span class="chip type">首尾帧对</span><span class="chip type">封面海报</span>
+<span class="chip type on">分镜单帧</span><span class="chip type">首尾帧对</span><span class="chip type">角色入场景定妆图</span><span class="chip type">故事板</span><span class="chip type">转场关键帧对</span>
 </div>
-<label class="f">批量</label>
+<label class="f">④ 后段 · 封面与总控</label>
 <div class="chips" data-group="type" data-cat="batch">
-<span class="chip type">分镜批量</span>
+<span class="chip type">封面海报</span><span class="chip type">色彩脚本</span><span class="chip type">安全区模板图</span><span class="chip type">分镜批量</span>
 </div>
 </section>
 
@@ -157,13 +170,13 @@ footer{color:var(--sub);font-size:11.5px;margin-top:18px;text-align:center;line-
 
 <section class="card">
 <h2><i></i>三、属性（均可多选，不选即不写进提示词）</h2>
-<div class="attrbox"><label class="f first" style="margin-top:0">色彩影调<span class="mini" id="cntColor"></span></label><div class="chips" data-group="color" data-multi="1"></div></div>
-<div class="attrbox"><label class="f">氛围情绪<span class="mini" id="cntMood"></span></label><div class="chips" data-group="mood" data-multi="1"></div></div>
-<div class="attrbox"><label class="f">材质质感<span class="mini" id="cntMat"></span></label><div class="chips" data-group="mat" data-multi="1"></div></div>
-<div class="attrbox"><label class="f">天气环境<span class="mini" id="cntWeather"></span></label><div class="chips" data-group="weather" data-multi="1"></div></div>
-<div class="attrbox"><label class="f">镜头语言<span class="mini" id="cntLens"></span></label><div class="chips" data-group="lens" data-multi="1"></div></div>
-<div class="attrbox"><label class="f">后期质感<span class="mini" id="cntPost"></span></label><div class="chips" data-group="post" data-multi="1"></div></div>
-<div class="row2" style="margin-top:11px">
+<div class="attrbox" id="boxColor"><label class="f first" style="margin-top:0">色彩影调<span class="mini" id="cntColor"></span></label><div class="chips" data-group="color" data-multi="1"></div></div>
+<div class="attrbox" id="boxMood"><label class="f">氛围情绪<span class="mini" id="cntMood"></span></label><div class="chips" data-group="mood" data-multi="1"></div></div>
+<div class="attrbox" id="boxMat"><label class="f">材质质感<span class="mini" id="cntMat"></span></label><div class="chips" data-group="mat" data-multi="1"></div></div>
+<div class="attrbox" id="boxWeather"><label class="f">天气环境<span class="mini" id="cntWeather"></span></label><div class="chips" data-group="weather" data-multi="1"></div></div>
+<div class="attrbox" id="boxLens"><label class="f">镜头语言<span class="mini" id="cntLens"></span></label><div class="chips" data-group="lens" data-multi="1"></div></div>
+<div class="attrbox" id="boxPost"><label class="f">后期质感<span class="mini" id="cntPost"></span></label><div class="chips" data-group="post" data-multi="1"></div></div>
+<div class="row2" id="rowLightTime" style="margin-top:11px">
 <div><label class="f first">光线（单选）</label><select id="light"></select></div>
 <div><label class="f first">时间（单选）</label><select id="time"></select></div>
 </div>
@@ -177,12 +190,15 @@ footer{color:var(--sub);font-size:11.5px;margin-top:18px;text-align:center;line-
 <div class="row3">
 <div id="gridWrap"><label class="f first">排布</label>
 <select id="sheetGrid">
+<option value="2x1">2×1 左右对开</option>
+<option value="3x1">3×1 横排三连</option>
 <option value="4x1">4×1 横排四连</option>
 <option value="2x2">2×2 田字四格</option>
 <option value="5x1">5×1 横排五连</option>
 <option value="3x2">3×2 六格（横）</option>
 <option value="2x3">2×3 六格（竖）</option>
 <option value="3x3">3×3 九宫</option>
+<option value="4x2">4×2 八格</option>
 <option value="4x3">4×3 十二格</option>
 <option value="5x2">5×2 十格</option>
 </select></div>
@@ -198,6 +214,16 @@ footer{color:var(--sub);font-size:11.5px;margin-top:18px;text-align:center;line-
 <option value="en">底部小号英文</option>
 <option value="code">底部编号 V01…</option>
 </select></div>
+</div>
+<div id="fxWrap" style="display:none;margin-top:14px;border-top:1px dashed #d8e0f4;padding-top:12px">
+<label class="f first" style="margin-top:0">特效类型抽卡（多选）<span class="mini" id="fxCnt"></span></label>
+<p class="note" style="margin:0 0 4px">选 1 个 = 出该法术的起势/成形/爆发/消散四阶段；选 2 个以上 = 按候选数自动排格，做<b>一图穷举对比</b>，用于选型。</p>
+<div id="fxBoxes"></div>
+<div class="row2" style="margin-top:4px">
+<div><button class="btn" id="fxRec" type="button" style="width:100%">推荐 4 个候选（同档能量）</button></div>
+<div><button class="btn" id="fxClear" type="button" style="width:100%">清空特效选择</button></div>
+</div>
+<p class="note" id="fxNote" style="margin:6px 0 0"></p>
 </div>
 </div>
 
@@ -357,6 +383,27 @@ function picked(g){
   if(!b) return [];
   return Array.from(b.querySelectorAll('.chip.on')).map(function(c){ return c.textContent.trim(); });
 }
+/* 参数白名单：每类型允许哪些属性组、是否允许光线/时间。
+   不在白名单内的组既不显示，也不会进入提示词（防止跨类型参数污染）。 */
+var SCHEMA = {
+ "场景布局微缩图":{g:["color"],light:false,time:false},
+ "场景调度站位图":{g:["color"],light:false,time:false},
+ "安全区模板图":{g:[],light:false,time:false},
+ "色彩脚本":{g:[],light:false,time:false},
+ "光影设定图":{g:["color"],light:true,time:false},
+ "服装分解图":{g:["color","mat"],light:false,time:false},
+ "特效法术设计图":{g:["color","mood","lens","post"],light:false,time:false},
+ "道具持握示意":{g:["mat"],light:false,time:false},
+ "妖兽三视图":{g:["color","mat","lens","post"],light:false,time:false},
+ "场景方位组":{g:["color","mood","mat","weather","lens"],light:true,time:true},
+ "场景时间变体":{g:["color","mat","weather","lens"],light:true,time:true}
+};
+function schemaOf(t){
+  var s = SCHEMA[t||curType()];
+  return s || {g:["color","mood","mat","weather","lens","post"],light:true,time:true};
+}
+function allowGroup(g, t){ return schemaOf(t).g.indexOf(g) >= 0; }
+function pickedT(g, t){ return allowGroup(g, t) ? picked(g) : []; }
 function curType(){
   var c=document.querySelector('.chips[data-group="type"] .chip.on');
   return c ? c.textContent.trim() : "分镜单帧";
@@ -450,6 +497,165 @@ var ATTR = {
  lightOpts:["","自然窗光","黄金时刻","柔和漫射","硬光高反差","侧逆光","正侧光","顶光","底光","月光冷调","霓虹夜景","烛光暖调","阴雨灰调","棚拍柔光","柔光箱双侧光","硬光定向","火光跳动","荧光灯冷白","车灯扫过","闪电瞬间","晨雾散射"],
  timeOpts:["","日-晨","日-午","日-黄昏","日-蓝调","夜-灯下","夜-月光","夜-无光","雨-阴","雪-白","室内无常"]
 };
+/* ================= 特效类型库（8 类 · 抽卡筛选） ================= */
+var FX_LIB = [
+ {k:"A",n:"武学气劲",items:[
+  ["指劲","一线极细的空气扭曲，自指尖直贯目标，沿途空气微颤"],
+  ["掌风","掌前扇形气浪，边缘虚化，压得尘埃与衣摆向外翻"],
+  ["拳罡","拳面前覆一层半透明硬壳气罩，边缘锐利，中心略沉"],
+  ["剑气","细长弧光沿挥砍轴线划出，尾端散成碎光，锋线最亮"],
+  ["刀芒","阔而薄的月牙形白刃光，贴刀身向外延长，锋口硬边"],
+  ["枪意","一点寒星带长尾拖线，枪尖为全画面最亮点"],
+  ["腿风","下段横扫的低位气浪，扬尘贴地卷起，不上升"],
+  ["寸劲","极短距离内瞬间爆开的小范围冲击环，直径不超过一臂"],
+  ["暗器","数道细线高速穿过空气，只留下被划开的细纹"],
+  ["护体罡气","贴身一层透明薄膜，受击处现同心涟漪并轻微凹陷"],
+  ["残影","移动后留下逐级变淡的动作重影，最远一格几乎透明"],
+  ["气旋","环形旋转气流，中心低压发暗，卷起周围尘与落叶"],
+  ["气浪","横向推进的透明压力带，地面被压出波纹，草叶倒伏"],
+  ["震荡波","以打击点为圆心向外扩散的同心冲击环，间距均匀"],
+  ["螺旋劲","旋转的中空气柱，表面纹路呈螺旋扭转，中心空透"],
+  ["透体劲","力穿体而过，在身后爆开，正面几乎不见光效"]]},
+ {k:"B",n:"佛道玄门",items:[
+  ["佛光","背后金轮状柔和光晕，无硬边，向外弥散并照亮空气尘粒"],
+  ["梵文","半透明文字环绕身慢速旋转，字迹发光但边缘虚化"],
+  ["莲华","地面绽开的八瓣光莲，花瓣由细密粒子堆成，蕊心最亮"],
+  ["法印","双手结印处浮现方形光印，外框锐利、内里虚透"],
+  ["法轮","旋转的金色轮盘虚影，轮辐之间拉出细光丝"],
+  ["钟","半透明巨钟自上方罩落，钟壁现同心波纹"],
+  ["塔","七层光塔虚影自地面拔起，逐层变淡，塔身透光"],
+  ["幡","长幡虚影在空中飘动，布面透光，幡角翻卷"],
+  ["符箓","悬空黄符微微发光，符面朱砂纹清晰，边缘焦卷"],
+  ["咒文","环绕身体旋转的咒字带，疏密不均，越远越淡"],
+  ["香火","细烟柱自香头笔直上浮，顶端一点橙红"],
+  ["业火","贴地燃烧的暗红火线，焰尖偏黑，热浪扭曲上方空气"],
+  ["阴阳","黑白双鱼缓慢交错旋转，交界处留一道细光缝"],
+  ["八卦","地面八卦虚影，爻线发亮、卦面压暗，缓缓转动"],
+  ["星象","头顶星图缓慢转动，星点由中心向四周变暗"],
+  ["雷法","数道细紫电弧自掌心爬出，沿空气扭曲扩散，不呈光束"],
+  ["罡气","周身一层薄白光膜，膜面有细纹流动，随呼吸起伏"],
+  ["禁制","地面密布的淡金细线网格，线交叉处各有一个亮点"],
+  ["结界","半球形透明罩，罩面现干涉彩虹纹，内外景略有差异"],
+  ["护盾","前方六边形光片拼合成弧面，受击的单片瞬间亮起"]]},
+ {k:"C",n:"元素",items:[
+  ["火","橙红火舌向上卷，焰心白、焰尖碎成火星飘散"],
+  ["冰","六棱冰晶自地面斜插生长，棱边透光，底部结霜"],
+  ["雷","树状电弧在空气中分叉，主干亮、末梢散成细丝"],
+  ["风","半透明风刃斜掠而过，边缘拉出细长拖尾"],
+  ["水","环形水幕旋起，水珠悬在半空，表面挂细流"],
+  ["土","地面隆起石棱，碎土与石块浮空缓慢旋转"],
+  ["木","藤蔓自地面窜出缠绕，枝头带细叶，叶脉透光"],
+  ["金","锐利金属棱刺旋转成环，反光冷硬，边缘带锋"],
+  ["毒","墨绿浓雾下沉堆积，雾里浮着细小气泡"],
+  ["光","一束柔白柱光斜落，柱内可见尘粒浮动"],
+  ["暗","以施法者为中心的一团吸光区，边缘向内卷，吞掉背景层次"],
+  ["熔岩","地面裂开缝隙，内部橙红岩浆流动，缝口冒热浪"],
+  ["霜","空气里浮出细霜晶，遇物即凝成白，沿边缘爬"],
+  ["雾","贴地白雾缓慢涌来，吞掉远处轮廓，只留近景"],
+  ["沙","沙粒成旋涡状盘旋，颗粒清晰可数，逆光发亮"],
+  ["血","暗红血丝在空中拉成细网，末端往下滴落"],
+  ["骨","白骨虚影自地面拱起，节节相连，关节处留空隙"],
+  ["蛊","细小黑点成群游动，轨迹杂乱，聚散不定"],
+  ["烟","灰烟成柱升起，被侧风撕开成絮状"],
+  ["尘","尘土自地面被掀起成帘，逆光可见颗粒"]]},
+ {k:"D",n:"空间概念",items:[
+  ["虚空","画面中一块区域向内塌陷，背景线条被拉长吸向中心"],
+  ["裂隙","一道竖立的黑色裂缝，边缘有细白光，附近物体被截断"],
+  ["折叠","空间像纸一样对折，接缝处物体被切断并错位"],
+  ["镜面","立着一面水银镜面，映出扭曲变形的倒影"],
+  ["重力","地面碎块与尘埃同时上浮，绕一点聚拢成球"],
+  ["时间","同一区域内数道残影按不同速度错开，最慢的一格凝固"],
+  ["因果","细光丝自一点牵出，连向多个方向后隐入背景"],
+  ["命运","头顶垂下无数细线，末端各系一个微光点，随风摆"],
+  ["业力","地面浮起暗红丝线，缠向施法者脚下并收紧"],
+  ["无相","施法处只见空气扭曲与阴影偏移，无光无形，靠形变读招"],
+  ["混沌","中心一团灰黑涡流，多种颜色互相吞并，边界模糊"],
+  ["封印","层层锁链与符文交叉封锁目标，锁扣处亮起"],
+  ["锁链","半透明锁链自地面弹出，链节分明，末端带钩"],
+  ["传送","地面环形光阵缓慢升起，中心区域向上拉伸成柱"],
+  ["吞噬","一处黑洞状区域吸入周围的光与碎片，边缘外翻"],
+  ["排斥","以身体为圆心向外扩张的透明压力球，推倒杂物"],
+  ["折射","前方空气层叠如热浪，背景被折成数层错位"],
+  ["残像","数个半透明身影同时停留，位置略错开，最远最淡"]]},
+ {k:"E",n:"召唤器物",items:[
+  ["灵兽","半透明兽形虚影自背后扑出，轮廓带毛边，眼位留亮点"],
+  ["傀儡","丝线自指间垂下，牵着一个关节分明的人形木偶"],
+  ["飞剑","数柄细剑悬空列阵，剑身微颤，剑尖统一指向目标"],
+  ["珠","一颗光珠悬于掌心，内部有云气缓慢流转"],
+  ["镜","古镜浮空，镜面映出另一处景象，镜框纹路发亮"],
+  ["伞","油纸伞张开旋转，伞骨透光，伞面纹样被风推向一侧"],
+  ["铃","一串铜铃悬空轻震，铃口荡出一圈圈细纹"],
+  ["笛","长笛横执唇边，笛孔飘出淡青气流"],
+  ["书","古籍翻开悬空，书页自己翻动，字迹在纸上流动"],
+  ["笔","一支笔悬空书写，笔尖拖出淡金光痕，字成即散"],
+  ["鼎","三角古鼎浮起，鼎口冒出青色烟，鼎腹透光"],
+  ["旗","大旗斜插入地，旗面被气劲鼓动，旗角撕裂"],
+  ["塔","小塔虚影悬于掌上，层层透光，塔檐逐层放大"],
+  ["符纸","数十张符纸绕身环形飞行，纸角翻飞，边缘发亮"],
+  ["法器","一件法器悬空自转，表面纹路依次亮起"],
+  ["锁链","黑铁锁链从地下窜出，链尾带钩，甩动时有金属回响"],
+  ["伞骨","伞骨折断后化作数道锐线飞出，切口反光"],
+  ["经卷","长卷展开环绕，卷面文字流动，两端垂下"]]},
+ {k:"F",n:"精神身体",items:[
+  ["念力","物体被无形之力托起，周围空气出现细微波纹"],
+  ["幻术","场景边缘开始虚化错位，出现半透明重影"],
+  ["声波","空气中现出一圈圈同心波纹，向外扩散并逐渐变淡"],
+  ["音律","五线谱状的细光带在空气中流动，音符随节奏亮起"],
+  ["魅惑","粉紫色雾气缠上目标，视线与边缘被柔化"],
+  ["恐惧","目标周围光线被压暗，地面影子拉长并扭曲变形"],
+  ["诅咒","黑色细纹自皮肤表面爬开，纹路发暗，所过处肤色褪去"],
+  ["治疗","淡绿光点自掌心落下，落入伤处后血液回缩"],
+  ["生命","藤蔓与花苞自掌心快速生长又迅速枯萎"],
+  ["灵魂","半透明人形虚影自身体浮出，与本体略微错位"],
+  ["影子","影子独立于本体动作，反向移动，边缘虚化"],
+  ["血契","双方掌心各现一道红纹，中间由一条血线相连"],
+  ["瞳术","双眼瞳孔收缩，视野内浮现同心环纹"],
+  ["掌印","掌心浮现一个发光的符文掌纹，纹路内陷"],
+  ["指印","指腹按处留下一个发光指痕，向四周晕开"]]},
+ {k:"G",n:"自然现象",items:[
+  ["落雷","自天而降的一道粗雷，中途分叉后击中地面，落点焦黑"],
+  ["风暴","大量尘与叶被卷成螺旋柱快速旋转，中心压暗"],
+  ["潮汐","水面整片抬升，浪头翻卷，水花被风撕成碎末"],
+  ["地裂","地面裂开一道深缝，边缘碎石不断滚落"],
+  ["藤蔓","粗藤自地面暴起，缠住周围物体，藤皮有纹理"],
+  ["花瓣","大量花瓣被风卷起旋舞，密度不均，近处清晰"],
+  ["落叶","枯叶成群打旋，叶缘磨损，逆光透亮"],
+  ["烟尘","灰黄烟尘成片推进，吞掉背景层次，只留剪影"],
+  ["余烬","地面散落橙红余烬，偶有火星向上飘"],
+  ["星辉","细碎星点自上方缓缓飘落，亮度弱，不刺眼"],
+  ["月华","冷白月光凝成淡雾，沿地面缓慢流动"],
+  ["日曜","强烈日光穿过缝隙形成数道硬光柱，柱内尘粒翻腾"],
+  ["极光","天空中飘动的绿紫光带，边缘虚化，缓慢起伏"],
+  ["霜雾","细霜与白雾混在一起，贴地蔓延，遇暖即散"]]},
+ {k:"H",n:"科技机械",items:[
+  ["能量炮","粗壮的实体光束自炮口喷出，边缘有辉光，内有能量流动纹"],
+  ["激光","极细的直线红束笔直贯穿，末端有明亮焦点"],
+  ["电弧","蓝白电弧在金属间跳跃，主干粗、分叉细，伴随火花"],
+  ["磁场","悬浮的环形磁力线，铁屑沿磁力线聚成圈"],
+  ["纳米","大量金属微粒聚成流形，形态不断重组，表面有细光"],
+  ["机甲","机械装甲逐块展开，关节处喷出白色蒸汽"],
+  ["枪火","枪口瞬发的橙黄火舌与硝烟，弹壳弹出"],
+  ["爆炸","球形火球向外扩张，冲击环随后推开杂物，烟柱上冲"],
+  ["护盾","六边形能量片拼合成前方弧面，受击处亮起裂纹"],
+  ["无人机","数架小型飞行器悬停，指示灯闪烁，旋翼带风纹"],
+  ["脉冲","一圈淡蓝冲击环横向扫过，所过处空气轻微折射"],
+  ["力场","透明的力场壁面，表面有网格纹，物体撞上会凹陷"]]}
+];
+var FX_RULE = {
+ A:"以空气扭曲、局部微光与粒子沉降表现，光效贴附在动作轴线上，不发光束、不打亮整屏",
+ B:"以符文微光、香火烟柱与低照度光晕表现，纹路半透明、边缘虚化，不铺满全屏",
+ C:"元素可实体化，但只用单一主色，不叠加多色乱光，不整屏过曝",
+ D:"以画面局部形变、镜像错位与空间拉伸表现，形变边界清晰，不扭曲整个画面",
+ E:"器物本体结构完整清晰，微光只作依附与描边，不做成看不清结构的半透明体",
+ F:"以空气涟漪、局部色偏、阴影偏移与粒子沉降表现，只作用于局部，不整屏闪光、不发光眼球",
+ G:"按实景现象表现，光照方向与物理规律一致，规模与画面空间匹配，不放大到失真",
+ H:"允许光束与辉光，但必须有明确光源位置与体积感，光斑不压过主体面部"
+};
+var FX_INDEX = (function(){
+  var m={};
+  FX_LIB.forEach(function(g){ g.items.forEach(function(it){ m[it[0]]={n:it[0],d:it[1],k:g.k,kn:g.n}; }); });
+  return m;
+})();
 var EX_MAT = {
  scene:["皮肤真实毛孔","发丝微光","唇部质感","湿衣贴身","羽毛绒感","玉石透光"],
  prop:["皮肤真实毛孔","发丝微光","唇部质感","湿衣贴身","羽毛绒感"]
@@ -464,6 +670,18 @@ var PARAMS = {
  "设定总表":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","线稿设定","3D 渲染"],defs:{color:["低饱和高级灰"],mood:[],mat:["皮肤真实毛孔","布料褶皱","发丝微光"],weather:[],lens:[],post:[]},light:"棚拍柔光",time:"",note:"总表是给团队看的：多头身比例线、色卡、道具与表情条，不是给模型校准的转面图。"},
  "场景方位组":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","写实摄影","电影感","水彩插画"],defs:{color:["冷调青蓝"],mood:["孤寂空旷"],mat:["木纹旧化","石材颗粒","玻璃折射","地面磨损"],weather:["薄雾"],lens:["深景深","24mm 广角"],post:[]},light:"自然窗光",time:"日-午",note:"场景看的是墙面、木料与地面痕迹，不含皮肤。"},
  "场景时间变体":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","写实摄影","电影感"],defs:{color:["暖调胶片"],mood:[],mat:["木纹旧化","石材颗粒","空气水汽"],weather:["薄雾"],lens:["深景深"],post:[]},light:"黄金时刻",time:"日-黄昏",note:"同一场景只换时刻：材质清单必须沿用场景方位组的同一套。"},
+ "场景布局微缩图":{style:["制图线稿"],defs:{color:["低饱和高级灰"],mood:[],mat:[],weather:[],lens:[],post:[]},light:"",time:"",note:"平面制图：顶视正交、墙体垂直平行、无透视；标注只用编号与单字，不写长中文。"},
+ "场景调度站位图":{style:["制图线稿"],defs:{color:["低饱和高级灰"],mood:[],mat:[],weather:[],lens:[],post:[]},light:"",time:"",note:"在同一张平面底图上排戏：人物起止位、运动轨迹、镜头移动与视野扇形，编号沿用微缩图。"},
+ "安全区模板图":{style:["制图线稿"],defs:{color:[],mood:[],mat:[],weather:[],lens:[],post:[]},light:"",time:"",note:"纯版式尺：只画安全区线框与网格，不放画面内容，用于对照投放。"},
+ "色彩脚本":{style:["制图线稿"],defs:{color:[],mood:[],mat:[],weather:[],lens:[],post:[]},light:"",time:"",note:"色块序列：每格一个主色块加极短情绪词，控全片调性，不画具体画面。"},
+ "服装分解图":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","3D 渲染","线稿设定"],defs:{color:["低饱和高级灰"],mood:[],mat:["布料褶皱","丝绸垂坠","粗麻肌理","皮革纹理"],weather:[],lens:[],post:[]},light:"棚拍柔光",time:"",note:"服装分件：不画人体与头颅，平展展示，同光同底。"},
+ "道具持握示意":{style:["写实摄影","3D 渲染","国漫厚涂"],defs:{color:["暖调胶片"],mood:[],mat:["皮肤真实毛孔","皮革纹理","金属高光"],weather:[],lens:["微距特写","50mm 标准"],post:[]},light:"柔光箱双侧光",time:"",note:"手部是主角：握法真实可执行，五指分明，道具尺度与手掌匹配。"},
+ "妖兽三视图":{style:["3D 渲染","国漫厚涂","2.5D 渲染","3D 仙侠","概念设定"],defs:{color:["暗部偏青"],mood:["肃杀冷峻"],mat:["皮革纹理","羽毛绒感","金属划痕","湿衣贴身"],weather:[],lens:[],post:[]},light:"棚拍柔光",time:"",note:"异兽口径：体量与骨相一旦定死，全片不得再变；四格同一比例尺。"},
+ "光影设定图":{style:["电影感","写实摄影","国漫厚涂","2.5D 渲染"],defs:{color:["暖调胶片"],mood:[],mat:[],weather:[],lens:[],post:[]},light:"正侧光",time:"",note:"只改光：同场景同机位同构图，四格分别对应四种光位，阴影方向必须对应光源。"},
+ "特效法术设计图":{style:["国漫厚涂","3D 渲染","2.5D 渲染","国漫 3D 玄幻","3D 仙侠"],defs:{color:["青橙对比","霓虹紫粉","翡翠青绿"],mood:["肃杀冷峻","炽烈对峙"],mat:[],weather:[],lens:[],post:["高光晕染"]},light:"",time:"",note:"特效只写形态、颜色、层次与体量变化，不写材质；四阶段必须可追溯。"},
+ "角色年龄演变图":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","3D 渲染","写实摄影"],defs:{color:["暖调胶片"],mood:[],mat:["皮肤真实毛孔","发丝微光","布料褶皱"],weather:[],lens:[],post:[]},light:"棚拍柔光",time:"",note:"骨相不变，只改年龄：头身比、体脂、皮肤与发色随年龄递变。"},
+ "角色入场景定妆图":{style:["电影感","写实摄影","国漫厚涂","2.5D 渲染"],defs:{color:["暖调胶片"],mood:[],mat:["布料褶皱","皮肤真实毛孔","木纹旧化","石材颗粒"],weather:[],lens:[],post:[]},light:"自然窗光",time:"日-午",note:"核心是人景一致：边缘光、投影与色温必须与场景同源，这是最容易露馅的地方。"},
+ "转场关键帧对":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","电影感","写实摄影"],defs:{color:["暖调胶片"],mood:[],mat:["布料褶皱","皮肤真实毛孔"],weather:[],lens:[],post:["轻微胶片颗粒"]},light:"柔和漫射",time:"日-午",note:"接点两帧：对位要精确，动势要能续，不得跳轴。"},
  "道具四视图":{style:["3D 渲染","写实摄影","国漫厚涂","极简产品图","概念设定"],defs:{color:["低饱和高级灰"],mood:[],mat:["金属高光","玻璃折射","陶瓷釉面","木纹旧化","金属划痕"],weather:[],lens:["深景深","50mm 标准"],post:[]},light:"棚拍柔光",time:"",note:"产品图逻辑：材质与做旧程度决定四格是否同物。"},
  "变装状态卡":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","3D 渲染","写实摄影"],defs:{color:["暖调胶片"],mood:[],mat:["皮肤真实毛孔","布料褶皱","皮革纹理","血迹干涸"],weather:[],lens:[],post:[]},light:"柔和漫射",time:"",note:"战损/夜行等状态靠布料、皮革与污渍区分。"},
  "动作姿态库":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","3D 渲染"],defs:{color:["暖调胶片"],mood:["肃杀冷峻"],mat:["皮肤真实毛孔","布料褶皱","皮革纹理"],weather:[],lens:["手持轻晃"],post:[]},light:"柔和漫射",time:"",note:"动作库重点是体块与布料拉伸，避免过度装饰。"},
@@ -473,7 +691,10 @@ var PARAMS = {
  "封面海报":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","电影感","水墨淡彩","赛博朋克","古风重彩"],defs:{color:["高饱和撞色"],mood:["炽烈对峙"],mat:["布料褶皱","皮肤真实毛孔"],weather:[],lens:[],post:["暗角"]},light:"黄金时刻",time:"",note:"封面材质只需主体与文字区域，背景交给版式。"},
  "分镜批量":{style:["国漫赛璐璐","国漫厚涂","2.5D 渲染","电影感","写实摄影"],defs:{color:["暖调胶片"],mood:[],mat:["布料褶皱"],weather:[],lens:[],post:["轻微胶片颗粒"]},light:"柔和漫射",time:"",note:"批量模式参数仅作为缺省填充，逐行可覆盖。"}
 };
-var CAT = {"角色脸身分离图":"char","角色定装转面":"char","角色定装四视图":"char","面部特写":"char","表情集":"char","设定总表":"char","变装状态卡":"char","动作姿态库":"char",
+var CAT = {"场景布局微缩图":"plan","场景调度站位图":"plan","安全区模板图":"plan","色彩脚本":"plan",
+  "服装分解图":"char","角色年龄演变图":"char","角色入场景定妆图":"char",
+ "光影设定图":"scene","道具持握示意":"prop","妖兽三视图":"creature","特效法术设计图":"vfx","转场关键帧对":"shot",
+ "角色脸身分离图":"char","角色定装转面":"char","角色定装四视图":"char","面部特写":"char","表情集":"char","设定总表":"char","变装状态卡":"char","动作姿态库":"char",
   "场景方位组":"scene","场景时间变体":"scene","道具四视图":"prop","故事板":"board","分镜单帧":"shot","首尾帧对":"shot","封面海报":"cover","分镜批量":"shot"};
 var GROUPS = ["color","mood","mat","weather","lens","post"];
 var GROUP_CN = {color:"色彩",mood:"氛围",mat:"材质",weather:"天气",lens:"镜头",post:"后期"};
@@ -500,14 +721,34 @@ var lastParamType="";
 function applyParams(t){
   var c = PARAMS[t] || PARAMS["分镜单帧"], cat = CAT[t]||"shot";
   var defs = c.defs || {};
-  GROUPS.forEach(function(g){ setAttr(g, attrPool(g,t), defs[g]||[]); });
+  var sc = schemaOf(t);
+  /* 切走前把当前类型的手动勾选快照下来，切回来能恢复 */
+  if(lastParamType && lastParamType !== t){
+    window.__attrMem = window.__attrMem || {};
+    var snap = {};
+    GROUPS.forEach(function(g){ snap[g] = picked(g); });
+    window.__attrMem[lastParamType] = snap;
+  }
+  var mem = (window.__attrMem && window.__attrMem[t]) || null;
+  GROUPS.forEach(function(g){
+    setAttr(g, attrPool(g,t), (mem && mem[g]) ? mem[g] : (defs[g]||[]));
+    var box = document.getElementById("box"+g.charAt(0).toUpperCase()+g.slice(1));
+    if(box) box.style.display = (sc.g.indexOf(g)>=0) ? "" : "none";
+  });
   setSel("light", ATTR.lightOpts, c.light||"");
   setSel("time", ATTR.timeOpts, c.time||"");
-  setChipsStyle(CAT[t]==="prop" ? c.style : c.style.concat(STYLE_EXTRA.filter(function(x){ return c.style.indexOf(x)<0; })));
-  document.getElementById("paramNote").textContent = "本类型建议：" + (c.note||"") + "（属性全部可留空，留空即不写入）";
+  document.getElementById("light").disabled = !sc.light;
+  document.getElementById("time").disabled = !sc.time;
+  var rt = document.getElementById("rowLightTime");
+  if(rt) rt.style.display = (sc.light||sc.time) ? "" : "none";
+  if(CAT[t]==="plan") setChipsStyle(STYLE_PLAN);
+  else setChipsStyle(CAT[t]==="prop" ? c.style : c.style.concat(STYLE_EXTRA.filter(function(x){ return c.style.indexOf(x)<0; })));
+  var used = sc.g.map(function(g){ return GROUP_CN[g]; }).join(" / ") || "无属性组";
+  document.getElementById("paramNote").textContent = "本类型只开放：" + used + (sc.light?" / 光线":"") + (sc.time?" / 时间":"") + "。其余参数对本类型无意义、已隐藏，也不会写入提示词。建议：" + (c.note||"") + "（留空即不写入）";
   lastParamType = t;
 }
 var STYLE_EXTRA=["3D 仙侠","国漫 3D 玄幻","暗黑仙侠","写意仙侠","影视级古风 3D"];
+var STYLE_PLAN=["制图线稿","蓝图风格","等轴测示意"];
 function setChipsStyle(list){
   var box=document.querySelector('.chips[data-group="style"]');
   var prev = picked("style").filter(function(x){ return list.indexOf(x)>=0; });
@@ -580,6 +821,45 @@ var FIXED_CELLS = {
   {t:"左侧 90°",d:"身体侧对镜头，正侧剪影，只有一条中线：鼻、唇、下颌、胸背厚度与腹部曲线可读，不得出现半张正脸"},
   {t:"后 135°",d:"背对偏 45°，交代后脑发型走向、肩胛与腰部转折、衣背褶皱与前襟侧露的领口"},
   {t:"背面 180°",d:"完全背对镜头，交代发旋、后背衣纹、腰带与背扣结构；不得把正面衣纹贴到背面"}],
+ "服装分解图":[
+  {t:"外袍",d:"外袍单独悬空展示，肩线、袖型、下摆开衩与领型清楚；衣内不画人体，不画头颅"},
+  {t:"内衬上装",d:"内层上衣正面展示，交代领口层次、袖口收口与腰线"},
+  {t:"下装与靴",d:"裤或裙与靴成对并排，交代裤型、束腿位置与靴筒高度"},
+  {t:"腰带与配饰",d:"腰带、腰封、玉佩、暗袋平铺展示，按佩戴顺序排列并标明所系位置"},
+  {t:"成套装背面",d:"整套服装的背面，交代衣背结构、背后系带、披风挂点与发饰"}],
+ "道具持握示意":[
+  {t:"正握",d:"右手正握，拇指压在握柄上侧，四指环握，虎口贴合握柄，手腕自然"},
+  {t:"反握",d:"反手执握，刃背朝外，手腕略内旋，小指侧贴近柄尾"},
+  {t:"换手递出",d:"左手接握后向前递出，掌心朝上，手指张开不完全握死"},
+  {t:"手部特写",d:"握持局部近景，交代指节压痕、指甲长度与握柄的接触关系"}],
+ "妖兽三视图":[
+  {t:"正面全身",d:"正对镜头站立，交代整体体量、头身比、主形轮廓与四肢着地关系"},
+  {t:"45° 侧面全身",d:"侧转 45°，交代体厚、背脊起伏、肩胛与后肢关节结构"},
+  {t:"背面全身",d:"完全背对，交代背部鳞甲或毛皮走向、尾根位置与后肢形态"},
+  {t:"头部特写",d:"正面头部近景，交代眼位、角或耳结构、獠牙、口鼻与颈毛"}],
+ "光影设定图":[
+  {t:"主光正面",d:"单一主光从机位侧 30° 打亮面部与胸口，背景压暗，投影短而实"},
+  {t:"侧逆光",d:"光从背后 45° 切入，沿轮廓出亮边，面部留暗部，空气中可见薄雾光柱"},
+  {t:"顶光",d:"光从正上方垂直压下，眼窝与下颌投影明显，鼻下阴影重"},
+  {t:"复合光",d:"主光、副光、轮廓光三层同时交代，明确各光源方位与强度比"}],
+ "特效法术设计图":[
+  {t:"起势",d:"手势聚气，掌心微光初现，光效体量最小，气劲呈向心收束"},
+  {t:"成形",d:"光效结构成形，环形或符文纹路清晰，边缘锐利，中心半透明"},
+  {t:"爆发",d:"能量瞬时外放，放射状气流与强外扩光，主体轮廓被强光照亮"},
+  {t:"消散",d:"光效碎散为粒子与余烬，向外扩散并衰减，残留余辉"}],
+ "角色年龄演变图":[
+  {t:"少年 12 岁",d:"骨架未长成，头身比约 6，肩窄，面部圆润，眼神清亮"},
+  {t:"青年 25 岁",d:"设定标准形态，头身比、体型与五官按设定原样执行"},
+  {t:"壮年 35 岁",d:"肩背加宽，面部线条收紧，眼神沉稳，气度更重"},
+  {t:"中年 45 岁",d:"颧骨与法令纹加深，鬓角少量灰丝，体态略厚"},
+  {t:"老年 60 岁",d:"身形略前倾，皮肤松垂、发色转白，但五官骨架仍可辨为同一人"}],
+ "角色入场景定妆图":[
+  {t:"全景建立",d:"角色全身置于该场景中，交代人物与空间尺度、光源方向与地面接触关系"},
+  {t:"中景主机位",d:"腰部以上，人物与场景同一光位，肤色色温与场景一致，边缘光取自场景主光"},
+  {t:"近景反打",d:"反方向近景，背景为该场景另一侧，光位随之翻转但仍属同一主光"}],
+ "转场关键帧对":[
+  {t:"尾帧 A",d:"本镜结束的人物与构图，主体位置与视线交代清楚，构图留出下一镜的接点"},
+  {t:"首帧 B",d:"下一镜开头，同场景或同色调衔接，主体位置与 A 呈对角呼应，动势可延续"}],
  "道具四视图":[
   {t:"正视",d:"正对镜头，完整交代正面轮廓、开口与比例"},
   {t:"侧视",d:"90° 正侧，完整交代厚度、侧面结构与前后关系"},
@@ -603,6 +883,14 @@ var CONS = {
  "角色脸身分离图":"同一角色、同一次设定：左侧头部特写与右侧三个无头身体为同一脸型骨架、同一发型发色、同一套服装款式配色与配饰；头身比例匹配，头宽与肩宽、头长与身高符合设定头身比；右侧三个身体均为无头状态，颈部由高领或立领完全覆盖，肩颈衔接自然，不出现头部、颈口断面、血迹与伤口；三个身体等高、脚底基线对齐、同一比例尺与视平线，角度依次为正面、45°、背面；全图浅灰无缝棚拍底、同一平光方向与色温、深景深无虚化；头部特写与身体分区摆放、中间留白，不得把头部画回身体上",
  "角色定装转面":"转面为同一角色、同一次设定的纯角度递进：五个角度严格为 0° / 45° / 90° / 135° / 180°，不得漂移成 30° 或 60°；格内人物等高、脚底基线对齐、头顶与脚部不裁切；脸型与五官、发型长度与走向、服装款式与配色、配饰数量与佩戴侧完全一致，衣襟开合与饰品位置不得镜像错位；四格共用同一平光与同一纯色底",
  "角色定装四视图":"四视图为同一角色、同一次设定：脸型与五官比例、发型长度与走向、服装款式与配色、配饰数量与佩戴侧完全一致；头身比与身高一致，脚底基线对齐，头顶与脚部均不裁切；表情中性统一；衣襟开合与饰品位置不得镜像错位",
+ "服装分解图":"同一套服装、同一次设定：五格为同一套服装的分件，主色、辅色、镶边与绣纹一致，材质与做旧程度一致；分件合起来必须能还原成完整一套，不得出现多余的领口、袖口或配饰；不画人体与头颅，衣物平展、轮廓清楚、无褶皱遮挡结构；全图同一平光、同一浅灰底、深景深",
+ "道具持握示意":"同一件道具、同一只手的尺度关系：四格中的握持方式真实可执行，拇指、四指与虎口的接触点清楚，手指数量正确、不粘连不穿插；握柄直径与手掌比例一致，道具在手中的位置前后一致；全图同一平光、同一底色，深景深",
+ "妖兽三视图":"三视图为同一只妖兽、同一次设定：体量、头身比、骨相、鳞甲或毛皮走向、配色与纹样、角与尾的形态完全一致；四格同一比例尺、脚底或着地线对齐、同一视平线；头部特写的骨相与全身一致；不得一格里长角另一格没角",
+ "光影设定图":"四格为同一场景、同一机位、同一构图、同一造型，只改变光位与光比：主光方位、光源高度、色温、明暗对比必须逐格可读且互不矛盾；阴影方向与光源方向严格对应；不得改变场景结构、人物姿态与服装；四格并排可作光位对照表",
+ "特效法术设计图":"四格为同一个法术的四个阶段，同一形态语言、同一配色与同一个能量源：光效体量由小到大再到消散，形态结构连贯可追溯；光效不得遮挡或改变主体面部与关键形体；能量色统一，边缘与内部层次清楚；四格同级亮度下不出现曝光过曝的区域",
+ "角色年龄演变图":"五格为同一角色的同一条时间线：骨相、眼距、鼻型、耳形与发际线保持同一人特征，只按年龄改变头身比、体脂、皮肤状态与发色；服装为同一体系但可随年龄微调；五格同一站姿、同一取景高度、同一比例尺，脚底基线对齐",
+ "角色入场景定妆图":"三格为同一角色与同一场景的真实合成，不是贴图：人物边缘光、投影方向、地面接触阴影、环境色溢与场景主光严格一致；肤色被场景色温影响；三格同一服装造型、同一发型、同一妆面；机位不同但光源方位不变",
+ "转场关键帧对":"两格为同一场戏的相邻镜头：场景结构、陈设位置与光源方位一致，不得跳轴；两格为主体位置与姿态的明确对位关系，动势可从 A 连续推到 B；色温与影调统一，仅允许因机位变化产生的合理差异",
  "道具四视图":"四视图为同一物件、同一次设定：外形轮廓、尺寸比例、结构部件、主材与配色、表面做旧程度完全一致；四格同轴对齐、同一视平线，不放大不缩小；画面不出现手部、使用场景与投影。",
  "设定总表":"同一角色的设定总表：比例线、色卡 HEX 值、道具清单与各视图必须相互对应；色块为纯色平涂，不得带渐变与材质；文字仅出现在色卡标注处，使用中文引号包裹，不得出现乱码。",
  "表情集":"同一角色、同一造型、同一画风：头部角度统一（正面微侧 15°）、取景统一（锁骨以上）、肩线与发际位置固定；只改眉眼、嘴角与肌肉张力，脸型、发量、配饰不动；表情幅度真实克制，不夸张变形，眼神方向一致。",
@@ -610,6 +898,7 @@ var CONS = {
  "场景时间变体":"同一机位、同一构图、同一套陈设，只改时间与光照：建筑轮廓、道具位置、人物站位完全不动；色温按时刻递变，阴影方向随光位变化；材质反光程度随时间调整。",
  "变装状态卡":"同一角色、同一脸型骨架：只更换服装、配饰与污损状态，发型长度与体态不变；各格站姿、镜头高度、取景范围一致；配色随造型方案变化但整体画风与肤色基调统一。",
  "动作姿态库":"同一角色、同一造型、同一景别：全身入画、脚部完整；四肢不与身体交叉闭合、不遮挡面部；每个动作的重心与发力方向明确，起势与收势可辨；衣物褶皱随动作自然变化。",
+ "色彩脚本":"一段连续的调性序列：每格一个主色块加极短情绪词，色块为纯色平涂、不带渐变与画面；相邻段落之间呈现可读的冷暖或明度递变，首尾呼应本集基调；色块面积一致、按段序横向排列。",
  "故事板":"同一部作品、同一画风与角色设定：四格按镜序推进，人物位置与视线方向跨格连续，正反打不得跳轴；景别递进合理，关键信息（动作与情绪）每格只表达一件事。"
 };
 var TYPE_LABEL = {
@@ -617,6 +906,18 @@ var TYPE_LABEL = {
  "角色定装转面":"角色定装转面（0° / 45° / 90° / 135° / 180° 五角度递进）",
  "角色定装四视图":"角色定装四视图（正面全身 / 45° 侧身 / 背面 / 面部特写参照）",
  "面部特写":"面部特写（可动帧，供图生视频首帧）",
+ "场景布局微缩图":"场景布局微缩图（顶视平面，墙体与机位结构）",
+ "场景调度站位图":"场景调度站位图（顶视平面，人物走位与镜头轨迹）",
+ "服装分解图":"服装分解图（同一套服装的分件拆解）",
+ "道具持握示意":"道具持握示意（四种握法与手部关系）",
+ "妖兽三视图":"妖兽三视图（正/45°/背/头部特写）",
+ "光影设定图":"光影设定图（同机位四种光位）",
+ "特效法术设计图":"特效法术设计图（起势/成形/爆发/消散）",
+ "角色年龄演变图":"角色年龄演变图（同一角色五个年龄段）",
+ "角色入场景定妆图":"角色入场景定妆图（全景/中景/反打）",
+ "转场关键帧对":"转场关键帧对（尾帧 A + 首帧 B）",
+ "色彩脚本":"色彩脚本（按段落的色块序列）",
+ "安全区模板图":"安全区模板图（9:16 构图与字幕安全区）",
  "道具四视图":"道具设定四视图",
  "表情集":"角色表情集（情绪索引表）",
  "设定总表":"角色设定总表（比例线 / 色卡 / 道具）",
@@ -631,6 +932,18 @@ var USE = {
  "角色定装转面":"建模、绑定与绘画的纯转面参考：只给角度，不给表情与景深，是补面与卡比例的唯一依据。",
  "角色定装四视图":"四视图用于建模、绑定与绘画的转面参考；要驱动视频的，请另出「面部特写」。",
  "面部特写":"直接作为图生视频首帧：口型、微表情与眼神光的唯一基准。",
+ "场景布局微缩图":"一场戏的空间底图：墙、门、窗、家具坐标、机位与轴线全部锁定；定稿后进场景锚，后续方位组与分镜照抄，不每集重出。",
+ "场景调度站位图":"导演排戏用：人物起止位、运动轨迹、镜头移动与视野范围，先在这张图上排通，再出分镜。",
+ "服装分解图":"给建模、换装与外包的服装零件清单：合起来能还原整套，分件可单独复用。",
+ "道具持握示意":"解决手部崩坏：握法、指节位置与道具尺度关系，出镜头前先对这张。",
+ "妖兽三视图":"异兽的唯一形体口径：体量、骨相、鳞甲与配色，全片按这张对齐。",
+ "光影设定图":"同机位的光位对照表：主光方位、光比与色温，批量出图时按格选光。",
+ "特效法术设计图":"法术的四个阶段基准：起势到消散的形态与配色，视频阶段照此延展。",
+ "角色年龄演变图":"跨时间线的同一张脸：骨相不变，只改年龄带来的体态与皮肤。",
+ "角色入场景定妆图":"解决人景拼不上：人物与场景一次成型，边缘光与投影天然一致。",
+ "转场关键帧对":"剪辑接点：尾帧与首帧对位，保证转场不跳、动势可续。",
+ "色彩脚本":"全片调性总控：每个段落的色块与情绪，批量出图前先定这张。",
+ "安全区模板图":"构图尺：确认标题、字幕与平台 UI 都不会压主体。",
  "道具四视图":"作为道具建模与贴图参考。",
  "表情集":"作为分镜的情绪索引，镜头里只写表情号 E01–En。",
  "设定总表":"给团队与外包看的总表：比例、色卡与造型的唯一口径。",
@@ -646,6 +959,7 @@ var LIST_DEFAULT = {
  "场景时间变体":["晨光","正午","黄昏","夜灯"],
  "变装状态卡":["常服","战损","夜行","礼服"],
  "动作姿态库":["出剑起势","回眸","推门而入","跌倒撑地","施法抬手","负伤喘息"],
+ "色彩脚本":["开场·冷调雨夜","入局·低饱和青灰","转折·暖光压迫","反转·高对比撞色","收束·月白孤寂"],
  "故事板":["林晚推门，逆光剪影","沈砚在案前抬头","两人隔桌对视，中景","林晚的手停在信纸边缘"]
 };
 var LIST_DESC = {
@@ -699,23 +1013,24 @@ function envPhrase(type){
   var p = [];
   var sc = anchorScene();
   if(sc && (CAT[type]==="scene" || CAT[type]==="shot" || CAT[type]==="board" || CAT[type]==="prop")) p.push(sc);
-  var weather = picked("weather");
+  var weather = pickedT("weather", type);
   if(weather.length) p.push(weather.join("、"));
-  var light = val("light"), time = val("time");
+  var sc2 = schemaOf(type);
+  var light = sc2.light ? val("light") : "", time = sc2.time ? val("time") : "";
   if(light || time) p.push(L2(time, light));
-  var color = picked("color");
+  var color = pickedT("color", type);
   if(color.length) p.push(color.slice(0,3).join("、"));
-  var mood = picked("mood");
+  var mood = pickedT("mood", type);
   if(mood.length) p.push(mood.slice(0,2).join("、"));
   return p.length ? "环境与光：" + p.join("；") + "。" : "";
 }
 function texPhrase(type){
   var p = [];
-  var mat = picked("mat");
+  var mat = pickedT("mat", type);
   if(mat.length) p.push(mat.slice(0,4).join("、"));
-  var lens = picked("lens");
+  var lens = pickedT("lens", type);
   if(lens.length) p.push(lens.slice(0,3).join("、"));
-  var post = picked("post");
+  var post = pickedT("post", type);
   if(post.length) p.push(post.slice(0,2).join("、"));
   return p.length ? "质感与镜头：" + p.join("；") + "。" : "";
 }
@@ -729,6 +1044,114 @@ function styleSentence(type){
   return "画风：" + st + "。";
 }
 var EXCL = "画面不出现文字、编号与水印，不要多余手指，不要画框与裁切线，不要画面变形。";
+
+/* ================= 特效：抽卡筛选（单方案四阶段 / 多候选穷举对比） ================= */
+function fxSel(){
+  var box = document.getElementById("fxBoxes");
+  if(!box) return [];
+  return Array.prototype.slice.call(box.querySelectorAll(".chip.on")).map(function(c){
+    var nm = c.getAttribute("data-fx");
+    return FX_INDEX[nm] || {n:nm, d:nm, k:(c.getAttribute("data-fxk")||""), kn:""};
+  });
+}
+function fxGrid(n){
+  if(n<=1) return {cols:1,rows:1};
+  if(n===2) return {cols:2,rows:1};
+  if(n===3) return {cols:3,rows:1};
+  if(n===4) return {cols:2,rows:2};
+  if(n===5) return {cols:5,rows:1};
+  if(n===6) return {cols:3,rows:2};
+  if(n<=8) return {cols:4,rows:2};
+  if(n===9) return {cols:3,rows:3};
+  if(n<=10) return {cols:5,rows:2};
+  return {cols:4,rows:3};
+}
+var FX_STAGE = [
+ "只初现，体量最小，仅在施法处一小团，尚未成形态",
+ "结构完整成形，轮廓与内部层次最清楚，边缘清晰可辨",
+ "瞬时外放，体量、亮度与扩张范围同时达到峰值",
+ "碎散为粒子与余烬，向外扩散并快速衰减，只留余辉"
+];
+function fxRules(list){
+  var ks = [];
+  list.forEach(function(x){ if(x.k && ks.indexOf(x.k)<0) ks.push(x.k); });
+  if(!ks.length) return "";
+  ks.sort();
+  return "表现铁律（" + ks.join("/") + " 类）：" + ks.map(function(k){ return FX_RULE[k]; }).join("；") + "。";
+}
+function buildVfxN(type){
+  type = type || "特效法术设计图";
+  var sel = fxSel();
+  if(!sel.length) return buildSheetN(type);   /* 未选：完全沿用原四阶段逻辑 */
+  var subject = val("subject") || "（待补充施法者与招式设定）";
+  var burst = sel.length >= 2;
+  var n, cols, rows, cells, items, segs = [];
+
+  if(burst){
+    n = Math.min(sel.length, 9);
+    var g = fxGrid(n); cols = g.cols; rows = g.rows; cells = gridCells(cols, rows);
+    items = sel.slice(0, n).map(function(x, i){
+      var code = "F" + (i < 9 ? "0" + (i + 1) : (i + 1));
+      return {t: code + " " + x.n, code: code, d: x.d};
+    });
+  }else{
+    var fx = sel[0];
+    cols = 4; rows = 1; cells = gridCells(4, 1); n = 4;
+    items = ["起势", "成形", "爆发", "消散"].map(function(t, i){
+      return {t: t, code: "", d: fx.n + "：" + fx.d + "；" + FX_STAGE[i]};
+    });
+  }
+
+  var title = burst ? ("特效法术设计图（" + n + " 个候选穷举对比，用于选型）") : (TYPE_LABEL[type]||type);
+  segs.push({w:99, lock:true, name:"类型与设定", t:title+"："+subject+"。只输出一张图，各格同处一张画布，不拆成多张。"});
+  segs.push({w:99, lock:true, name:"格数与坐标", t:"同一张画布内并排 "+n+" 格，按 "+cols+"×"+rows+"（"+(rows===1?"横向一行，从左到右":"逐行从左到右")+"）等分，格高一致、顶部对齐、间距均匀、四周留白一致，全图同一视角同一比例；坐标为 0–1000 归一化、原点左上、X 向右、Y 向下，分格线不画出："});
+  segs.push({w:99, lock:true, name:"逐格定位", t:items.map(function(x, i){
+    return "第" + (i + 1) + "格 " + x.t + "：" + x.d + " " + pt(cells[i]);
+  }).join("；") + "。"});
+  if(burst){
+    segs.push({w:99, lock:true, name:"对比锁定", t:"各格为同一次抽卡的平行候选：施法者、招式位、站姿、手势、服装、背景、机位与构图完全相同，特效之外的一切不得变化；每格只更换特效形态本身，候选之间不得混用、叠加或互相波及；各格光效不越出本格外框、不照亮相邻格；全部统一为成形阶段的一次定格，能量体量与亮度基本相当，只比较形态语言与配色。"});
+  }else{
+    segs.push({w:99, lock:true, name:"同一法术", t:"四格为同一个法术的四个阶段，同一形态语言、同一配色与同一个能量源；光效体量由小到大再到消散，结构连贯可追溯；光效不遮挡施法者面部与关键形体；四格同级亮度下不出现曝光过曝的区域。"});
+  }
+  if(burst){
+    var hasH = sel.slice(0, n).some(function(x){ return x.k === "H"; });
+    segs.push({w:9, lock:true, name:"表现铁律", t:"表现铁律：光效贴附在动作轴线上，以空气扭曲、局部微光与粒子沉降为主；不发光束、不平铺法阵、不整屏闪光、不发光眼球、不遮挡施法者面部与手势。" + (hasH ? "科技机械类允许光束与辉光，但必须有明确光源位置与体积感。" : "")});
+  }else{
+    var rule = fxRules(sel.slice(0, n));
+    if(rule) segs.push({w:9, lock:true, name:"表现铁律", t:rule});
+  }
+  var bg = val("sheetBg");
+  if(bg === "同场景"){
+    segs.push({w:6, lock:false, name:"背景光", t:"沿用场景锚中的环境作为统一底色，取景同一位置，无额外道具与投影；全图同一主光方向与色温。"});
+  }else if(bg){
+    segs.push({w:5, lock:false, name:"背景光", t:"各格统一" + bg + "底，无场景、无额外道具、无地面阴影；全图同一主光方向与色温，底色平涂无色阶渐变与暗角。"});
+  }
+  segs.push({w:7, lock:true, name:"画风", t:styleSentence(type)});
+  segs.push({w:5, lock:true, name:"质感", t:texPhrase(type)});
+  if(burst){
+    segs.push({w:6, lock:true, name:"标签", t:"每格底部居中一行小号编号：" + items.map(function(x){ return "“" + x.code + "”"; }).join("、") + "；字重轻、不压主体，不出现其他文字与说明。"});
+  }else{
+    var label = val("sheetLabel");
+    if(label === "none"){
+      segs.push({w:3, lock:false, name:"标签", t:"画面不添加任何文字、编号与箭头标识。"});
+    }else{
+      segs.push({w:4, lock:false, name:"标签", t:"每格底部居中一行小号" + (label==="en"?"英文":label==="code"?"编号":"中文") + "标签：" + items.map(function(x){ return "“" + x.t + "”"; }).join("、") + "；字重轻、不遮挡主体，不出现其他文字。"});
+    }
+  }
+  var ex = burst
+    ? "画面除每格底部的编号外不出现其他文字与水印，不要多余手指，不要画框与裁切线，不要画面变形；不要单独输出某一格，不要分次出图，不要拼图边框与色块分隔，保持单一能量源，不做多色乱光。"
+    : EXCL + "不要单独输出某一格，不要分次出图，不要拼图边框与色块分隔，不要发光眼球、平铺法阵与整屏闪光。";
+  segs.push({w:0, lock:true, name:"排除", t:ex});
+  var lim = burst ? (500 + n * 95) : 700;
+  var fit = fitBudget(segs, lim);
+  /* 排布下拉与实际排布同步，避免界面与提示词不一致 */
+  var gsel = document.getElementById("sheetGrid"), gv = cols + "x" + rows;
+  if(gsel){
+    var has = Array.prototype.some.call(gsel.options, function(o){ return o.value === gv; });
+    if(has) gsel.value = gv;
+  }
+  return {text:fit.text, meta:{kind:"sheet", type:type, cells:cols+"×"+rows, items:n, budget:lim, removed:fit.removed, fxN:sel.length, burst:burst}};
+}
 
 /* ================= 资产 / 多格 ================= */
 function buildSheetN(type){
@@ -854,6 +1277,45 @@ function buildShotN(pair, row, face){
   return {text:fit.text, meta:{kind:(pair?"pair":"shot"), ratio:ratio, hasChar:!!cl, hasAction:!!action, face:!!face, removed:fit.removed, budget:lim, warn:BUDGET}};
 }
 
+/* ================= 结构层：平面微缩图 / 调度站位图 ================= */
+function buildPlanN(type){
+  var isBlock = (type === "场景调度站位图");
+  var subject = val("subject") || "（待补充场景设定）";
+  var segs = [];
+  segs.push({w:99, lock:true, name:"类型与设定", t:(TYPE_LABEL[type]||type)+"："+subject+"。技术制图示意，不是渲染图、插画或照片。"});
+  segs.push({w:99, lock:true, name:"投影方式", t:"顶视正交平面，镜头垂直下俯；墙体垂直平行、厚度一致，无灭点、无透视、无斜侧面；不画天花板与鸟瞰立体。"});
+  segs.push({w:9, lock:true, name:"逐墙开口", t:"逐面墙写明门窗数量与位置；门用四分之一圆弧表示开启方向、弧口朝室内，窗用两条细平行线、不画栏杆。"});
+  segs.push({w:6, lock:false, name:"家具定位", t:"家具按房间尺寸比例定位，浅灰细线画俯视轮廓，不画立面与阴影。"});
+  if(isBlock){
+    segs.push({w:99, lock:true, name:"调度站位", t:"人物起点用空心圆加编号、终点用实心圆同编号，箭头连成运动轨迹；机位用实心三角加编号、尖端指向视线并画约 60° 视野扇形；镜头移动用虚线箭头。"});
+    segs.push({w:9, lock:true, name:"轴线", t:"虚线标出 A/B 轴线，机位分列两侧并注明属 A 或 B，保证反打不越轴。"});
+  }else{
+    segs.push({w:9, lock:true, name:"机位与轴线", t:"机位用实心三角加数字 1、2、3 标注，尖端指向视线，各画约 60° 视野扇形；虚线标出 A/B 轴线，机位分列两侧并注明属 A 或 B。"});
+  }
+  segs.push({w:9, lock:true, name:"标注规范", t:"左上角朝上实心箭头旁写单字“北”；底部黑白比例尺条标米数；地面铺极淡方格网，线细于家具。"});
+  segs.push({w:99, lock:true, name:"文字白名单", t:"图中只允许“北”、数字 1 2 3、字母 A B、比例尺米数；不得写房间名、家具名与整句说明，不得错字乱码。"});
+  segs.push({w:7, lock:false, name:"制图风格", t:"黑白线稿：黑实线画墙、浅灰细线画家具与网格，仅用一种强调色标机位；米白纸底，均匀平面光。"});
+  segs.push({w:0, lock:true, name:"排除", t:"不要透视立体、鸟瞰渲染、墙面渐变、地砖纹理、投影阴影、照片质感、装饰花纹、人物面部、水印。"});
+  var lim = 440;
+  var fit = fitBudget(segs, lim);
+  return {text:fit.text, meta:{kind:"plan", ratio:val("ratio"), block:isBlock, removed:fit.removed, budget:lim, warn:BUDGET}};
+}
+
+/* ================= 后段：安全区模板图 ================= */
+function buildSafeN(){
+  var subject = val("subject") || "9:16 竖屏短剧投放";
+  var segs = [];
+  segs.push({w:99, lock:true, name:"类型与用途", t:(TYPE_LABEL["安全区模板图"])+"："+subject+"。这是一张纯版式参考尺，只画线框与网格，不画任何画面内容。"});
+  segs.push({w:99, lock:true, name:"画幅", t:"9:16 竖屏画布，纯白底，四边等宽留白，所有线框以画布宽高的百分比标注，不依赖像素尺寸。"});
+  segs.push({w:99, lock:true, name:"安全区", t:"自上而下分区：顶部 10% 为平台标题与返回键遮挡区，用虚线框并填充 10% 透明洋红；底部 18% 为双行字幕区，用虚线框并填充 10% 透明青色，内部再等分为两行；左右各 6% 为边缘安全边距；中间 62% 高度为主体安全区，用实线框标出。"});
+  segs.push({w:8, lock:true, name:"网格", t:"叠加三分法网格与画面中心十字线，网格线为极细浅灰线，不遮挡任何线框。"});
+  segs.push({w:7, lock:false, name:"标注", t:"每个区块旁只标百分比数字，例如“10%”“18%”“62%”，不写整句说明，不写英文。"});
+  segs.push({w:0, lock:true, name:"排除", t:"不要任何人物、场景、插画、照片、渐变背景与装饰元素，不要阴影与材质，不要水印、logo 与错字。"});
+  var lim = 440;
+  var fit = fitBudget(segs, lim);
+  return {text:fit.text, meta:{kind:"safe", ratio:val("ratio"), removed:fit.removed, budget:lim, warn:BUDGET}};
+}
+
 /* ================= 封面 ================= */
 function buildCoverN(){
   var title = val("cTitle"), sub = val("cSub"), layout = val("cLayout"), lv = val("cLevel");
@@ -880,9 +1342,11 @@ function buildCoverN(){
 }
 
 /* ================= 评分（缺项不扣分，只标注未约束） ================= */
-function hasAttrAny(){
-  var any=false; GROUPS.forEach(function(g){ if(picked(g).length) any=true; });
-  return any || val("light") || val("time");
+function hasAttrAny(t){
+  t = t || curType();
+  var any=false; GROUPS.forEach(function(g){ if(pickedT(g,t).length) any=true; });
+  var sc = schemaOf(t);
+  return any || (sc.light && val("light")) || (sc.time && val("time"));
 }
 function evaluate(p){
   var d=[], m=p.meta, n=charLen(p.text), budget=m.budget||BUDGET;
@@ -892,11 +1356,37 @@ function evaluate(p){
     d.push({k:"格数构成",w:12,v: m.items?1:0});
     d.push({k:"一致性",w:15,v:1});
     d.push({k:"背景光",w:10,v: (val("sheetBg")||CAT[m.type]==="scene")?1:1, note:(!val("sheetBg")&&CAT[m.type]!=="scene")?"未约束":"", gray:!val("sheetBg")&&CAT[m.type]!=="scene"});
-    d.push({k:"质感",w:10,v: picked("mat").length?1:1, note:picked("mat").length?"":"未约束", gray:!picked("mat").length});
+    d.push({k:"质感",w:10,v: pickedT("mat",m.type).length?1:1, note:pickedT("mat",m.type).length?"":"未约束", gray:!pickedT("mat",m.type).length});
     d.push({k:"画风",w:10,v: stylePhrase()?1:1});
     d.push({k:"标签规范",w:8,v:1});
     d.push({k:"字数合规",w:12,v:cw()});
+    if(m.type === "特效法术设计图"){
+      d.push({k:"特效形态",w:14,v: m.fxN ? (m.burst ? 1 : 0.95) : 0.5, note:m.fxN ? "" : "未选特效类型", gray:!m.fxN});
+    }
     d.push({k:"排除约束",w:5,v:1});
+  }else if(m.kind === "plan"){
+    var sLen = val("subject").length;
+    d.push({k:"场景设定",w:25,v: sLen>=20?1:sLen>=10?0.75:0});
+    d.push({k:"正交投影",w:20,v:1});
+    d.push({k:"标注规范",w:18,v:1});
+    d.push({k:"文字白名单",w:17,v:1});
+    d.push({k:"字数合规",w:10,v:cw()});
+    d.push({k:"排除约束",w:10,v:1});
+  }else if(m.kind === "safe"){
+    d.push({k:"用途明确",w:25,v: val("subject")?1:0.6});
+    d.push({k:"分区完整",w:25,v:1});
+    d.push({k:"网格参考",w:15,v:1});
+    d.push({k:"零内容污染",w:20,v:1});
+    d.push({k:"字数合规",w:15,v:cw()});
+  }else if(m.kind === "plan"){
+    if(!val("subject")) tips.push("<b>必须写设定</b>：平面图最怕含糊。按「地点＋大致尺寸＋每面墙有什么＋主要家具」四段写。");
+    else if(val("subject").length<20) tips.push("<b>设定过短</b>：补房间尺寸与逐面墙的开口，否则模型会自己编门窗位置。");
+    tips.push("<b>文字是废图第一原因</b>：图上只留「北、1/2/3、A/B、米数」。想标房间名就另开一张标注版，别混在正图里。");
+    tips.push("<b>它是示意不是施工图</b>：Seedream 没有工程图能力，够锁「门朝哪开、机位在哪侧、反打不越轴」即可，别指望量尺寸。");
+    if(m.block) tips.push("<b>编号要沿用</b>：这里的机位 1/2/3 必须和后续方位组、分镜表用同一套编号，否则这张图白做。");
+    tips.push("<b>上限 440 字</b>：平面图是技术指令、不是画面描述，所以比 300 字放宽；但仍属偏长，若实测几何走形，先删家具定位段。");
+  }else if(m.kind === "safe"){
+    tips.push("<b>这张图要当尺用</b>：投放到各平台差异大，出图后按真实截图再微调百分比，别把 62% 当铁律。");
   }else if(m.kind === "cover"){
     d.push({k:"主体明确",w:25,v: val("subject")?1:0});
     d.push({k:"标题文字",w:20,v: val("cTitle")?1:0.3});
@@ -910,8 +1400,8 @@ function evaluate(p){
     d.push({k:"主体动作",w:20,v: (val("subject")&&act)?1:(val("subject")?0.7:0.2)});
     d.push({k:"角色锚定",w:15,v: m.hasChar?1:(val("subject")?0.65:0.2)});
     d.push({k:"镜头机位",w:15,v: val("sSize")&&val("sAngle")?1:0.6});
-    d.push({k:"光色氛围",w:12,v: hasAttrAny()?1:1, note:hasAttrAny()?"":"未约束", gray:!hasAttrAny()});
-    d.push({k:"材质质感",w:10,v: picked("mat").length?1:0.9, gray:!picked("mat").length});
+    d.push({k:"光色氛围",w:12,v: hasAttrAny(m.type)?1:1, note:hasAttrAny(m.type)?"":"未约束", gray:!hasAttrAny(m.type)});
+    d.push({k:"材质质感",w:10,v: pickedT("mat",m.type).length?1:0.9, gray:!pickedT("mat",m.type).length});
     d.push({k:"构图安全区",w:8,v: val("sSafe")?1:0.9});
     d.push({k:"字数合规",w:10,v:cw()});
     d.push({k:"排除约束",w:10,v:1});
@@ -941,6 +1431,21 @@ function tipsOf(p, sc){
       tips.push("<b>后期拼合</b>：左侧头部按头宽对齐右侧身体肩宽，不要直接拉伸头部；三个身体的服装与靴型必须一致。");
     }
     if(m.type === "角色定装转面") tips.push("<b>角度会漂</b>：45° 与 135° 最易崩成 30°/60°，出图后先用眼角与耳廓位置量角度，不对就只改角度重跑。");
+    if(m.type === "特效法术设计图"){
+      if(!m.fxN){
+        tips.push("<b>没选特效类型</b>：现在出的是通用四阶段描述，形态完全交给模型自由发挥，跨镜必然不一致。选 1 个出四阶段，选 2 个以上出对比图。");
+      }else if(m.burst){
+        tips.push("<b>这张是选型图，不是终稿</b>：锁定的是「同一施法者、同一机位、只换特效」，出图后挑一格，再按单方案四阶段重出终稿。直接拿它进片子会掉分辨率。");
+        tips.push("<b>只变一个变量</b>：穷举图的价值全在「其余全同」。若出现各格脸不同、背景不同、机位不同，这张图就失去比较意义，必须重跑而不是将就。");
+        var mm = /^(\d+)×(\d+)$/.exec(m.cells || ""), px = pxOf().match(/^(\d+)×(\d+)/);
+        if(mm && px){
+          tips.push("<b>单格分辨率</b>：整图 " + px[0] + " 拆 " + mm[1] + "×" + mm[2] + "，每格约 " + Math.round(parseInt(px[1],10) / parseInt(mm[1],10)) + "×" + Math.round(parseInt(px[2],10) / parseInt(mm[2],10)) + " px。只够看清形态与配色，不够做资产或视频首帧。");
+        }
+        tips.push("<b>相邻候选要拉开差距</b>：同族近义特效（如剑气与刀芒、火焰与熔岩）在小格里会趋同，选型时放反差大的，别浪费格子。");
+      }else{
+        tips.push("<b>单方案看过程</b>：四阶段必须能连成一条演化线。若爆发格与成形格形态不像同一个法术，说明形态语言没锁住，把「同一形态语言」再强调一遍重跑。");
+      }
+    }
     if(m.type === "角色定装四视图") tips.push("<b>别拿四视图当视频首帧</b>：四视图中脸只有百来像素，要驱动视频请另出「面部特写」。");
     tips.push("<b>出图参数</b>：图片数量填 <b>1</b>，关闭「组图 / 多图 / 批量」开关、不要开多轮候选；如果用 4.0 必须关组图，否则它会按格数分别吐图。");
     if(m.type === "设定总表") tips.push("<b>色卡要写 HEX</b>：总表的价值就在颜色有唯一数值，否则外包各配各的。");
@@ -980,7 +1485,10 @@ function render(){
   var t=curType();
   if(t === "分镜批量"){ toast("批量模式请用「解析并生成整集提示词」"); return; }
   var p;
-  if(FIXED_CELLS[t] || LIST_DEFAULT[t]) p = buildSheetN(t);
+  if(t === "场景布局微缩图" || t === "场景调度站位图") p = buildPlanN(t);
+  else if(t === "安全区模板图") p = buildSafeN();
+  else if(t === "特效法术设计图") p = buildVfxN(t);
+  else if(FIXED_CELLS[t] || LIST_DEFAULT[t]) p = buildSheetN(t);
   else if(t === "面部特写") p = buildShotN(false,null,true);
   else if(t === "分镜单帧") p = buildShotN(false);
   else if(t === "首尾帧对") p = buildShotN(true);
@@ -995,7 +1503,7 @@ function render(){
     ? "字数 <b>"+n+"</b>（含 "+p.meta.items+" 组逐格坐标，多格资产必然超官方建议 300 字；想压下来就减少格数或拆成两张）"
     : "字数 <b>"+n+"</b>（目标 "+(p.meta.warn||BUDGET)+"，裁剪上限 "+b+"）"+(n>(p.meta.warn||BUDGET)?" · 已超目标，模型会开始丢细节":"")+(p.meta.removed&&p.meta.removed.length?" · 已裁："+p.meta.removed.join("、"):"");
   document.getElementById("countNote").innerHTML = cn;
-  document.getElementById("statLine").textContent = "字数 "+n+" / "+b+" · "+(p.meta.kind==="sheet"?("格 "+p.meta.cells+" · "+p.meta.items+" 项"):p.meta.kind==="pair"?"首帧 + 尾帧":p.meta.kind==="cover"?"封面":"单帧");
+  document.getElementById("statLine").textContent = "字数 "+n+" / "+b+" · "+(p.meta.kind==="sheet"?("格 "+p.meta.cells+" · "+p.meta.items+" 项"):p.meta.kind==="pair"?"首帧 + 尾帧":p.meta.kind==="cover"?"封面":p.meta.kind==="plan"?(p.meta.block?"调度平面图":"平面微缩图"):p.meta.kind==="safe"?"安全区尺":"单帧");
   setScore(evaluate(p), p);
 }
 
@@ -1077,6 +1585,18 @@ function syncDatalists(){
 var lastType="", lastListType="";
 function show(id,on){ var e=document.getElementById(id); if(e) e.classList.toggle("show",!!on); }
 var SUBJ_MAP = {
+ "场景布局微缩图":["场景设定（必填）：地点 / 结构 / 每面墙有什么 / 主要家具","例：古风木构书房，约 4.5×4 米，南墙正中双开门，北墙两扇花格窗，东墙书架，西墙支摘窗，中央榆木长案与三只圆凳"],
+ "场景调度站位图":["本场调度（必填）：谁从哪走到哪 + 镜头怎么动","例：林晚从门内推门而入走向长案东侧，沈砚在案后起身；镜头由门口缓推至案前，再切反打"],
+ "安全区模板图":["用途（必填）：给什么画幅做尺","例：9:16 竖屏短剧，抖音投放，顶部标题、底部双行字幕"],
+ "色彩脚本":["本集基调（必填）：一句话情绪线","例：雨夜夺信——冷调开场，中段转暖，结尾回到青蓝孤寂"],
+ "服装分解图":["服装设定（必填）：套系 / 主色 / 材质 / 配饰","例：深青交领短打一套，外袍靛青棉麻，内衬月白，皮质护腕与宽束腰，长靴"],
+ "道具持握示意":["道具与持握者（必填）：道具 / 材质尺寸 / 谁使用","例：窄刃长剑，通长 90cm，铜质护手，林晚惯用右手"],
+ "妖兽三视图":["妖兽设定（必填）：种类 / 体量 / 主形 / 鳞毛 / 配色","例：四足岩甲兽，肩高 1.6 米，背脊骨板，灰褐岩纹甲片，獠牙外露"],
+ "光影设定图":["场景与主体（必填）：地点 + 谁在画面里","例：老城木构书房，林晚立于花格窗前，中景"],
+ "特效法术设计图":["法术设定（必填）：名称 / 形态 / 颜色 / 施法者","例：青冥剑诀，剑身聚成一线青光，施法者林晚，右手执剑"],
+ "角色年龄演变图":["角色设定（必填）：身份 / 骨相特征 / 基准年龄形态","例：林晚，鹅蛋脸、高鼻梁、眼距略宽，基准为 25 岁青年形态"],
+ "角色入场景定妆图":["角色与场景（必填）：谁 + 在哪里 + 做什么","例：林晚站在老城书房门内，指尖抵住门缝，侧脸看画面右侧"],
+ "转场关键帧对":["接点（必填）：A 镜怎么结束 + B 镜怎么开始","例：A 镜林晚推门定格在门缝全开，B 镜反打沈砚抬头"],
  "角色脸身分离图":["角色设定（必填）：身份 / 体型头身比 / 发型 / 服装 / 配饰","例：25 岁东方女性侠客，8 头身，黑色高马尾红绳束发，深青高领短打配皮质护腕与宽束腰，长靴"],
  "角色定装四视图":["角色设定（必填）：身份 / 体型 / 发型 / 服装 / 配饰 / 气质","例：25 岁东方女性侠客，身高 170，黑色高马尾红绳束发，深青交领短打配皮质护腕，神情冷静"],
  "面部特写":["角色与情绪（必填）：谁 + 此刻的情绪","例：林晚，压抑的怒，嘴唇微抿，眼神斜向画面右侧，额前一缕碎发散落"],
@@ -1106,6 +1626,8 @@ function syncType(){
   document.getElementById("gridWrap").style.display=(isFixed && t!=="角色脸身分离图")?"block":"none";
   document.getElementById("bgWrap").style.display=(t==="场景方位组"||t==="场景时间变体"||t==="面部特写"||t==="分镜单帧"||t==="首尾帧对"||t==="封面海报")?"none":"block";
   document.getElementById("batchCard").style.display=(t==="分镜批量")?"block":"none";
+  document.getElementById("fxWrap").style.display=(t==="特效法术设计图")?"block":"none";
+  var gs0=document.getElementById("sheetGrid"); if(gs0) gs0.disabled=false;
   document.getElementById("typeCard").style.display=(isFixed||isList||t==="故事板"||t==="分镜单帧"||t==="首尾帧对"||t==="面部特写"||t==="封面海报")?"block":"none";
   document.getElementById("outTitle").textContent=t;
   var sm=SUBJ_MAP[t];
@@ -1123,13 +1645,24 @@ function syncType(){
   }
   if(t==="故事板" && lastListType!==t){ document.getElementById("boardInput").value=(LIST_DEFAULT["故事板"]||[]).join("\n"); lastListType=t; }
   var ratioMap={
-    "角色脸身分离图":"16:9","角色定装转面":"16:9","角色定装四视图":"16:9","设定总表":"16:9","道具四视图":"1:1","表情集":"1:1",
+    "场景布局微缩图":"1:1","场景调度站位图":"1:1","安全区模板图":"9:16","色彩脚本":"21:9",
+    "服装分解图":"1:1","角色年龄演变图":"21:9","角色入场景定妆图":"16:9","光影设定图":"16:9",
+    "道具持握示意":"2:3","妖兽三视图":"16:9","特效法术设计图":"16:9","转场关键帧对":"16:9",
+   "角色脸身分离图":"16:9","角色定装转面":"16:9","角色定装四视图":"16:9","设定总表":"16:9","道具四视图":"1:1","表情集":"1:1",
     "场景方位组":"1:1","场景时间变体":"1:1","变装状态卡":"1:1","动作姿态库":"1:1","故事板":"16:9",
     "面部特写":"9:16","分镜单帧":"9:16","首尾帧对":"9:16","封面海报":"2:3","分镜批量":"9:16"
   };
   if(lastType!==t && ratioMap[t]){
     document.getElementById("ratio").value=ratioMap[t];
     var g=document.getElementById("sheetGrid");
+    if(t==="服装分解图") g.value="5x1";
+    if(t==="道具持握示意") g.value="4x1";
+    if(t==="妖兽三视图") g.value="4x1";
+    if(t==="光影设定图") g.value="4x1";
+    if(t==="特效法术设计图") g.value="4x1";
+    if(t==="角色年龄演变图") g.value="5x1";
+    if(t==="角色入场景定妆图") g.value="3x1";
+    if(t==="转场关键帧对") g.value="2x1";
     if(t==="角色脸身分离图"){ document.getElementById("sheetBg").value="浅灰"; }
     if(t==="角色定装转面") g.value="5x1";
     if(t==="角色定装四视图") g.value="4x1";
@@ -1374,6 +1907,18 @@ function demoFill(){
   if(!val("aScene")) document.getElementById("aScene").value=DEMO.scene;
   if(!val("pvText")) document.getElementById("pvText").value=DEMO.style;
   var map={
+   "场景布局微缩图":"古风木构书房，约 4.5×4 米，南墙正中双开门，北墙两扇花格窗，东墙一列书架，西墙一扇支摘窗，中央榆木长案与三只圆凳，入口内侧一方地毯",
+   "场景调度站位图":"林晚从门内推门而入走向长案东侧，沈砚在案后起身；镜头由门口缓推至案前再切反打",
+   "安全区模板图":"9:16 竖屏短剧，抖音投放，顶部标题、底部双行字幕",
+   "色彩脚本":"雨夜夺信，冷调开场、中段转暖、结尾回到青蓝孤寂",
+   "服装分解图":"深青交领短打一套，外袍靛青棉麻，内衬月白，皮质护腕与宽束腰，小腿绑布带，长靴",
+   "道具持握示意":"窄刃长剑，通长 90cm，铜质护手，林晚惯用右手",
+   "妖兽三视图":"四足岩甲兽，肩高 1.6 米，背脊骨板，灰褐岩纹甲片，獠牙外露",
+   "光影设定图":"老城木构书房，林晚立于花格窗前，中景",
+   "特效法术设计图":"青冥剑诀，剑身聚成一线青光，施法者林晚，右手执剑",
+   "角色年龄演变图":"林晚，鹅蛋脸、高鼻梁、眼距略宽，基准为 25 岁青年形态",
+   "角色入场景定妆图":"林晚站在老城书房门内，指尖抵住门缝，侧脸看画面右侧",
+   "转场关键帧对":"A 镜林晚推门定格在门缝全开，B 镜反打沈砚抬头",
    "角色脸身分离图":"25 岁东方女性侠客，8 头身，黑色高马尾以红绳束起，深青高领短打配皮质护腕与宽束腰，小腿绑布带，长靴，神情冷静克制",
    "角色定装四视图":"25 岁东方女性侠客，身高 170，黑色高马尾以红绳束起，深青交领短打配皮质护腕与宽束腰，小腿绑布带，长靴，神情冷静克制",
    "面部特写":"林晚，压抑的怒，嘴唇微抿，眼神斜向画面右侧，额前一缕碎发散落",
@@ -1393,6 +1938,7 @@ function demoFill(){
   sub.value=map[t]||sub.value;
   if(t==="表情集") document.getElementById("listInput").value="平静\n轻喜\n压抑的怒\n哀伤\n惊讶\n恐惧\n厌恶\n羞怯\n沉思";
   if(t==="场景时间变体") document.getElementById("listInput").value="晨光\n正午\n黄昏\n夜灯";
+  if(t==="色彩脚本") document.getElementById("listInput").value="开场·冷调雨夜\n入局·低饱和青灰\n转折·暖光压迫\n反转·高对比撞色\n收束·月白孤寂";
   if(t==="变装状态卡") document.getElementById("listInput").value="常服：深青交领长衫 + 布履\n战损：长衫撕口 + 血迹 + 发丝散乱\n夜行：窄袖黑衣 + 蒙面巾 + 短靴\n礼服：月白广袖 + 玉簪盘发";
   if(t==="动作姿态库") document.getElementById("listInput").value="出剑起势\n回眸\n推门而入\n跌倒撑地\n施法抬手\n负伤喘息";
   if(t==="故事板") document.getElementById("boardInput").value="林晚推门，逆光剪影，全景\n沈砚在案前抬头，近景\n两人隔桌对视，中景，正反打\n林晚的手停在信纸边缘，大特写";
@@ -1516,6 +2062,69 @@ document.getElementById("importLib").addEventListener("change",function(e){
   rd.readAsText(f,"UTF-8");
 });
 
+/* ================= 特效抽卡 ================= */
+function renderFx(){
+  var box = document.getElementById("fxBoxes");
+  if(!box) return;
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem("mc_fx") || "[]"); }catch(e){ saved = []; }
+  if(!Array.isArray(saved)) saved = [];
+  box.innerHTML = FX_LIB.map(function(g){
+    return '<div style="margin-top:7px">' +
+      '<div class="mini" style="margin-bottom:3px;color:#5b6479">' + g.k + " · " + g.n + "（" + g.items.length + "）</div>" +
+      '<div class="chips" data-fxgroup="1">' + g.items.map(function(it){
+        return '<span class="chip' + (saved.indexOf(it[0]) >= 0 ? " on" : "") + '" data-fx="' + it[0] + '" data-fxk="' + g.k + '" title="' + it[1] + '">' + it[0] + "</span>";
+      }).join("") + "</div></div>";
+  }).join("");
+  updateFxCnt();
+}
+function updateFxCnt(){
+  var sel = fxSel();
+  var el = document.getElementById("fxCnt");
+  if(el){
+    el.textContent = sel.length
+      ? ("　已选 " + sel.length + " 个" + (sel.length === 1 ? "（四阶段）" : "（穷举 " + Math.min(sel.length, 9) + " 格）"))
+      : "　未选";
+  }
+  var note = document.getElementById("fxNote");
+  if(note){
+    var ks = [];
+    sel.forEach(function(x){ if(x.k && ks.indexOf(x.k) < 0) ks.push(x.k); });
+    note.innerHTML = sel.length
+      ? ("将写入表现铁律：" + ks.sort().join("/") + " 类。" + (sel.length > 9 ? "　超过 9 个只出前 9 格，建议拆两张。" : "") + (sel.length >= 2 ? "　排布按候选数自动决定。" : ""))
+      : "不选则保持原四阶段（起势 / 成形 / 爆发 / 消散）。";
+  }
+  var gsel = document.getElementById("sheetGrid");
+  if(gsel) gsel.disabled = (sel.length >= 2);
+}
+function saveFx(){
+  try{
+    localStorage.setItem("mc_fx", JSON.stringify(fxSel().map(function(x){ return x.n; })));
+  }catch(e){}
+}
+document.getElementById("fxBoxes").addEventListener("click", function(e){
+  var c = e.target.closest ? e.target.closest(".chip") : null;
+  if(!c || !c.getAttribute("data-fx")) return;
+  c.classList.toggle("on");
+  saveFx(); updateFxCnt();
+  if(lastPrompt) render();
+});
+document.getElementById("fxClear").addEventListener("click", function(){
+  Array.prototype.forEach.call(document.querySelectorAll("#fxBoxes .chip.on"), function(c){ c.classList.remove("on"); });
+  saveFx(); updateFxCnt();
+  if(lastPrompt) render();
+});
+document.getElementById("fxRec").addEventListener("click", function(){
+  var rec = ["剑气", "掌风", "雷法", "业火"];
+  Array.prototype.forEach.call(document.querySelectorAll("#fxBoxes .chip"), function(c){
+    if(rec.indexOf(c.getAttribute("data-fx")) >= 0) c.classList.add("on");
+    else c.classList.remove("on");
+  });
+  saveFx(); updateFxCnt();
+  if(lastPrompt) render();
+  toast("已选 4 个同档候选，可直接出穷举对比图");
+});
+
 /* ================= 变更联动 ================= */
 ["model","tier","ratio"].forEach(function(id){
   document.getElementById(id).addEventListener("change",function(){
@@ -1543,6 +2152,7 @@ fillPick("pickChar",LIB.char,"角色参考库：选一个追加到下方");
 fillPick("pickScene",LIB.scene,"场景参考库：选一个套用");
 loadAll();
 applyParams("分镜单帧");
+renderFx();
 syncType();
 updateCounts();
 refreshPVBadges();
